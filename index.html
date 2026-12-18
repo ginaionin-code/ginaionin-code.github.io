@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gina Ionin – Product Designer</title>
+<meta name="claude:search" content="The portfolio of product designer Gina Ionin. Visitors browse case studies on credit scoring, a no-code rules engine, marine stranding data and lending checkout, with stacking project cards, page transitions and an interactive diff demo. Minimal white layout with a serif display face, like a designer's personal site.">
+<meta name="description" content="Gina Ionin is a product designer who turns ambiguous problems into scalable systems, with case studies in fintech, credit, risk and nonprofit platforms.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gina Ionin – Product Designer">
+<meta property="og:description" content="Case studies in fintech, credit, risk and nonprofit platforms.">
+<meta property="og:url" content="https://ginaionin.com/">
+<meta property="og:image" content="https://ginaionin.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#151515,#ededeb);--mute:light-dark(#6b6b68,#9a9a96);--line:light-dark(#e6e5e1,#2a2a28);--plane:light-dark(#efeeea,#1c1c1b);--card:light-dark(#f7f7f5,#181818);--acc:light-dark(#3346ff,#8f9bff);--add:light-dark(#dff5e6,#163222);--del:light-dark(#fde4e4,#3a1c1c);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+nav .me{font-weight:600;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a,.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s var(--ease)}
+nav ul a:hover,.ul:hover{background-size:100% 1px}
+nav .me,nav ul a{white-space:nowrap}
+@media(max-width:480px){nav .wrap{gap:10px}nav .me{font-size:15px}nav ul{gap:12px;font-size:14px}}
+@media(max-width:380px){nav .wrap{gap:14px}nav ul{gap:9px;font-size:13.5px}}
+</style>
+<nav><div class="wrap"><a class="me" href="#home">Gina Ionin</a><ul><li><a href="#work">Work</a></li><li><a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li><li><a href="https://www.linkedin.com/in/gina-zheng/" target="_blank" rel="noopener">LinkedIn ↗</a></li><li><a href="#about">About</a></li></ul></div></nav>
+
+<main id="home-view">
+<style>
+.hero{text-align:center;padding-top:clamp(64px,11vw,140px);padding-bottom:clamp(48px,7vw,96px)}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero h1 span{display:block;opacity:0;transform:translateY(.4em);animation:up .9s var(--ease) forwards}
+.hero h1 span:nth-child(2){animation-delay:.12s;color:var(--mute);font:500 17px/1.4 "Instrument Sans",sans-serif;margin-top:18px}
+.hero p{max-width:62ch;text-wrap:balance;margin:28px auto 0;color:var(--mute);font-size:clamp(17px,1.8vw,20px);opacity:0;animation:up .9s .3s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+</style>
+<section class="hero wrap">
+<h1><span>Gina Ionin</span><span>Product Designer</span></h1>
+<p>I turn ambiguous problems into scalable systems. I’ve led initiatives across fintech and nonprofit sectors, aligning product, engineering, and executive stakeholders to launch products that serve millions of users while establishing foundations future teams can build upon.</p>
+</section>
+
+<style>
+.work{padding-top:24px;padding-bottom:96px}
+.work>header{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:28px}
+.work h2{font-size:clamp(30px,4vw,44px)}
+.work>header p{margin:0;color:var(--mute);font-size:15px}
+.stack{display:grid;gap:28px}
+.pc{position:sticky;top:calc(84px + var(--i)*16px);display:block;text-decoration:none;color:#151515;border-radius:22px;background:var(--g);width:min(100%,calc((100svh - 240px)*1.333));margin-inline:auto;transform-origin:50% 0;will-change:transform;overflow:hidden;box-shadow:0 30px 60px -40px rgb(0 0 0/.28)}
+.pc:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.pc .top{display:flex;justify-content:space-between;gap:16px;align-items:start;position:relative;z-index:1;padding:clamp(18px,2.5vw,28px) clamp(18px,2.5vw,28px) 0}
+.pc h3{font-size:clamp(24px,3vw,32px)}
+.pc .top p{margin:4px 0 0;color:#4d4d4a;font-size:15px}
+.pc .arr{font-size:22px;transition:transform .4s var(--ease)}
+.pc:hover .arr{transform:translateX(5px)}
+.tilt{transition:transform .5s var(--ease)}
+.frame{border-radius:14px;overflow:hidden;background:var(--plane)}
+.frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .8s var(--ease)}
+.pc .frame{border-radius:0;background:none;margin-top:8px}
+.pc:hover .frame img{transform:scale(1.02)}
+.more{margin-top:clamp(64px,9vw,110px);width:min(100%,calc((100svh - 240px)*1.333));margin-inline:auto}
+.more h2{font-size:clamp(26px,3vw,34px);margin-bottom:12px}
+.mr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 24px;align-items:center;padding:20px 4px;border-top:1px solid var(--line);text-decoration:none;transition:background .3s var(--ease),padding .3s var(--ease)}
+.mr:last-child{border-bottom:1px solid var(--line)}
+.mr h3{font-size:clamp(20px,2.4vw,24px)}
+.mr p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.mr .mm{color:var(--mute);font-size:14px;white-space:nowrap}
+.mr .arr{font-size:20px;transition:transform .4s var(--ease)}
+.mr:hover{background:var(--plane);padding-inline:16px}
+.mr:hover .arr{transform:translateX(5px)}
+.mr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){.mr{grid-template-columns:minmax(0,1fr) auto}.mr .mm{grid-row:2;grid-column:1}}
+</style>
+<section class="wrap work" id="work">
+<header><h2>Selected work</h2></header>
+<div class="stack" id="stack"></div>
+<div class="more rv"><h2>More work</h2><div id="more"></div></div>
+</section>
+</main>
+
+<main id="about-view" hidden>
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,96px);padding:clamp(48px,8vw,100px) clamp(16px,4vw,40px) 96px;max-width:1180px;margin:0 auto}
+@media(max-width:800px){.ab{grid-template-columns:1fr}}
+.ab h1{font-size:clamp(40px,6vw,68px)}
+.ab .side{position:sticky;top:110px;align-self:start}
+.ab .side img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;margin-top:28px;opacity:0;transform:translateY(14px) scale(.98);animation:upimg .9s .2s var(--ease) forwards}
+@keyframes upimg{to{opacity:1;transform:none}}
+.ab h1 span{display:block;color:var(--mute)}
+@media(max-width:800px){.ab .side{position:static}}
+.ab .intro p{font-size:clamp(18px,2vw,21px);margin:0 0 18px;max-width:56ch}
+.ab .intro p+p{color:var(--mute);font-size:17px}
+.ab h2{font-size:clamp(26px,3vw,34px);margin:56px 0 18px}
+</style>
+<section class="ab">
+<div class="side"><h1>Hello!</h1><img src="img/about.jpg" alt="Gina sitting outside with her two German Shepherds"></div>
+<div>
+<div class="intro rv">
+<p>I’m a product designer who works where product strategy, systems thinking and UX meet. I’ve spent 8+ years leading design in fintech, SaaS and enterprise platforms, usually on the tools people rely on to make high-stakes decisions.</p>
+<p>I do my best work embedded in cross-functional teams, and I’m comfortable stepping outside a strict design role when a project needs it: shaping product direction, running user research or building the design systems that keep a growing product consistent.</p>
+<p>Before design, I worked as a QA engineer and started my career designing solar systems. Both taught me to think in systems and sweat the edge cases, which still shapes how I approach every problem.</p>
+</div>
+</div>
+</section>
+</main>
+
+<main id="case-view" hidden>
+<style>
+.back{display:inline-flex;align-items:center;gap:8px;margin:24px 0;font-size:15px;color:var(--mute);text-decoration:none;min-height:44px}
+.back:hover{color:var(--ink)}
+.chead{text-align:center;padding-top:clamp(12px,3vw,32px)}
+.chead h1{font-size:clamp(38px,6vw,68px);max-width:18ch;margin:0 auto 12px}
+.chead .lede{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:58ch;margin:0 auto}
+.chead .frame{margin:40px auto 0;max-width:1080px;border-radius:20px}.chead .frame img{aspect-ratio:4/3}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:56px;margin-top:24px}
+.toc{position:sticky;top:96px;align-self:start;font-size:14px;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 14px;color:var(--mute);text-decoration:none;border-left:2px solid transparent;margin-left:-1px;transition:color .3s,border-color .3s}
+.toc a.on{color:var(--ink);border-color:var(--ink)}
+@media(max-width:900px){.cbody{grid-template-columns:1fr}.toc{display:none}}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;padding:24px 0;border-block:1px solid var(--line);font-size:15px;margin:0}
+.meta .mw{grid-column:1/-1;max-width:72ch}
+.meta dt{color:var(--mute);font-size:13px}.meta dd{margin:4px 0 0}
+.cs{margin:64px 0;max-width:680px;scroll-margin-top:90px}
+.cs h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.cs p{margin:0 0 14px}
+.cs ul{margin:0 0 18px;padding-left:1.2em}.cs li{margin:8px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:28px 0 20px}
+.stats div{text-align:center;padding:8px 0}
+.stats b{display:block;font:500 clamp(48px,7vw,68px)/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin-bottom:12px}
+.stats span{color:var(--mute);font-size:15px}
+.lk{font-weight:500;background-size:100% 1px!important;padding-bottom:2px}.lk:hover{color:var(--acc)}
+.fig{margin:28px 0}
+.fig .pane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,32px);display:flex;justify-content:center}
+.fig img{display:block;width:100%;height:auto}
+.fig .scroll{overflow-x:auto;justify-content:flex-start}
+.cs:has(.fig.wide),.cs:has(.fig.ba){max-width:none}
+.cs:has(.fig.wide)>p,.cs:has(.fig.wide)>ul,.cs:has(.fig.ba)>p,.cs:has(.fig.ba)>ul{max-width:680px}
+.split{grid-template-columns:minmax(0,1fr) 230px!important;gap:40px}
+@media(min-width:641px){.split .fig{position:sticky;top:100px}}
+@media(max-width:700px){.fig .scroll img{min-width:640px}.fig.wide figcaption::after{content:" Scroll sideways to see the full flow."}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:start}
+.split .fig{margin:0}
+.fig.tiers .pane{padding:16px}
+@media(max-width:640px){.split{grid-template-columns:1fr!important}.split .fig{max-width:240px}}
+.sbs{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:32px;align-items:center;margin:0 0 28px}
+.sbs.rev{grid-template-columns:230px minmax(0,1fr)}
+.stat{text-align:center}
+.stat b{display:block;font:500 clamp(56px,7vw,76px)/1 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin-bottom:10px}
+.stat span{display:block;color:var(--mute);font-size:14px;line-height:1.45}
+@media(max-width:640px){.sbs,.sbs.rev{grid-template-columns:1fr}.sbs.rev .stat{order:2}}
+.cs .out>b{display:block;margin-bottom:6px}.cs .out ul,.cs .out p{margin-bottom:0}
+.cs ol:not(.pr){margin:0 0 18px;padding-left:1.4em}.cs ol:not(.pr) li{margin:10px 0}
+.cs ul ul{margin:6px 0 0;list-style:circle}
+.sub{font:600 15px "Instrument Sans",sans-serif;margin:22px 0 6px;letter-spacing:0}
+.pr li b{display:block;font-weight:500}
+.pr li span{display:block;font:16px/1.5 "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
+.fig img,.frame img{opacity:0;transition:opacity .5s var(--ease),transform .8s var(--ease)}
+.fig img.ld,.frame img.ld{opacity:1}
+.fig.dv video{display:block;width:100%;height:auto;aspect-ratio:1600/890;border-radius:12px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 60px -40px rgb(0 0 0/.3)}
+.fig.vid .pane{padding:8px 0;background:none;border:0}
+.fig.vid video{display:block;width:100%;max-width:320px;height:auto;aspect-ratio:600/1230;border-radius:15%/7.3%;box-shadow:0 30px 60px -30px rgb(0 0 0/.3)}
+.fig.vid figcaption{text-align:center}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba-grid .pane{padding:0;overflow:hidden}
+@media(max-width:640px){.ba-grid{grid-template-columns:1fr}}
+.ba-grid.tri{grid-template-columns:minmax(0,.778fr) minmax(0,.566fr) minmax(0,.514fr);align-items:stretch}
+.ba-grid.tri .pane{align-items:flex-start}
+.ba-grid.tri .pane{padding:clamp(10px,1.5vw,18px)}
+@media(max-width:640px){.ba-grid.tri{grid-template-columns:1fr}.ba-grid.tri .pane img{max-width:320px;margin:0 auto}}
+.ba-grid.ab{align-items:start;grid-template-columns:minmax(0,1.487fr) minmax(0,1.145fr)}
+@media(max-width:640px){.ba-grid.ab{grid-template-columns:1fr}}
+.lbl{font-size:13px;color:var(--mute);margin:8px 0 0!important}
+.nda{font-size:13px;font-style:italic;color:var(--mute);margin:6px 0 0!important}
+.zoomable{cursor:zoom-in}
+#case[data-p=credit-score]{--ac:light-dark(#139a49,#5fd877)}
+#case[data-p=ceto]{--ac:light-dark(#2f5ba8,#8fb0ee)}
+#case[data-p=sliderule-diffs]{--ac:light-dark(#7c4dff,#a98bff)}
+.stats b,.stat b{color:var(--ac,var(--ink))}
+.fig .pane{position:relative}
+.zi{position:absolute;top:10px;right:10px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #e6e5e1;border-radius:50%;background:rgb(255 255 255/.92);color:#151515;cursor:pointer;opacity:0;transition:opacity .25s var(--ease)}
+.fig .pane:hover .zi,.zi:focus-visible{opacity:1}
+.zi:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(hover:none){.zi{opacity:1}}
+.fig .scroll .zi{position:sticky;right:0;left:auto;top:auto;margin:-6px 0 0 -34px;flex:none;align-self:flex-start}
+#lb{position:fixed;inset:0;z-index:50;background:rgb(0 0 0/.82);display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;transform:scale(.97);transition:transform .3s var(--ease)}
+#lb.on img{transform:none}
+#lb.big{overflow:auto;place-items:start;cursor:zoom-out}
+#lb.big img{max-width:none;max-height:none;width:max(1600px,140vw)}
+#lb.big button{position:fixed}
+#lb button{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#151515;font-size:22px;cursor:pointer}
+.fig figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.cs .out{padding:16px 20px;border-radius:12px;background:var(--plane);margin-top:18px}
+.pr{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:p}
+.pr li{counter-increment:p;display:flex;gap:16px;align-items:baseline;margin:0;padding:16px 0;border-bottom:1px solid var(--line);font-family:"Newsreader",Georgia,serif;font-size:clamp(22px,2.6vw,28px)}
+.pr li::before{content:counter(p);font:500 14px "Instrument Sans",sans-serif;color:var(--mute)}
+.proto{max-width:none;border-radius:16px;background:var(--plane);padding:clamp(18px,3vw,32px)}
+.tog{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;margin:6px 0 18px;border:1px solid var(--line)}
+.tog button{font:inherit;font-size:14px;border:0;background:none;color:var(--mute);padding:0 18px;min-height:40px;border-radius:999px;cursor:pointer;transition:background .3s var(--ease),color .3s}
+.tog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tog button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dtool{border:1px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.dbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.dsearch{display:flex;align-items:center;gap:8px;flex:1 1 200px;min-height:40px;padding:0 10px;border:1px solid var(--line);border-radius:8px;color:var(--mute)}
+.dsearch:focus-within{outline:2px solid var(--acc);outline-offset:1px}
+.dsearch input{border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0;width:100%;min-height:38px}
+.dnav{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+#dhit{font-size:13px;color:var(--mute);white-space:nowrap;flex:none}
+.dbar .dgrp{display:flex;align-items:center;gap:8px 14px;flex:1 1 320px;min-width:0}
+.dbar .dgrp.dr{flex:0 1 auto;justify-content:flex-end}
+.dgrp .dsearch{flex:1 1 auto;min-width:0}
+.dnav{flex:none}.dnav button{flex:none}
+@media(max-width:640px){.dbar .dgrp{flex-basis:100%}.dbar .dgrp.dr{justify-content:space-between}}
+.dnav button{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:14px}
+.dcount{font:500 14px ui-monospace,Menlo,monospace}.dcount .p{color:light-dark(#18864a,#5fd877)}.dcount .m{color:light-dark(#c8362f,#ff8a80)}
+.dtool .tog{margin:0}
+.dmeta{display:flex;flex-wrap:wrap;gap:4px 20px;padding:10px 14px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+.dmeta b{color:var(--ink);font-weight:600}
+.dv{max-height:460px;overflow:auto;font:12.5px/1.8 ui-monospace,Menlo,monospace;padding:8px 0}
+.dl{display:grid;grid-template-columns:2.8em 1.4em minmax(0,1fr)}
+.dl.u{grid-template-columns:2.8em 2.8em 1.4em minmax(0,1fr)}
+.dl .ln{color:var(--mute);text-align:right;padding-right:8px;user-select:none;opacity:.8}
+.dl .sg{text-align:center;user-select:none}
+.dl .tx{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:12px}
+.dl.a{background:var(--add)}.dl.d{background:var(--del)}.dl.e{background:color-mix(in srgb,var(--plane) 70%,transparent)}
+.sr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sr .dl:first-child{border-right:1px solid var(--line)}
+.dv mark{background:#ffe27a;color:#151515;border-radius:2px}.dv mark.cur{background:#ffad33;box-shadow:0 0 0 2px #ffad33}
+@media(max-width:640px){.dv{font-size:11.5px}.dl{grid-template-columns:2.2em 1.1em minmax(0,1fr)}.dl.u{grid-template-columns:2.2em 2.2em 1.1em minmax(0,1fr)}}
+.code{background:var(--bg);border-radius:10px;border:1px solid var(--line);font:13.5px/1.9 ui-monospace,Menlo,monospace;overflow-x:auto;padding:12px 0}
+.code div{padding:0 16px;white-space:pre;transition:background .4s var(--ease)}
+.code .a{background:var(--add)}.code .d{background:var(--del)}.code .h{display:none}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end;padding:40px 0 80px;border-top:1px solid var(--line);margin-top:64px}
+.next a.n{text-decoration:none;font-family:"Newsreader",Georgia,serif;font-size:clamp(24px,3vw,32px)}
+.next small{display:block;font:13px "Instrument Sans",sans-serif;color:var(--mute)}
+</style>
+<article class="wrap" id="case"></article>
+</main>
+
+<footer class="foot">
+<style>
+.foot{border-top:1px solid var(--line);margin-top:24px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;min-height:72px;padding-block:20px;font-size:14px;color:var(--mute)}
+.foot ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
+.foot a{text-decoration:none;display:inline-block;padding-block:10px;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1px no-repeat;transition:background-size .3s var(--ease),color .3s}
+.foot a:hover{color:var(--ink);background-size:100% 1px}
+</style>
+<div class="wrap"><span>© 2026 Gina Ionin</span><ul><li><a href="resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li><li><a href="https://www.linkedin.com/in/gina-zheng/" target="_blank" rel="noopener">LinkedIn ↗</a></li></ul></div>
+</footer>
+
+
+<script>
+{
+const art={diffs:'img/sliderule.jpg',credit:'img/cash-app-score.jpg',ceto:'img/ceto.jpg'};
+const allCases=[
+ {id:'sliderule-diffs',art:'diffs',g:'linear-gradient(90deg,#e8dde1,#f6dbe0 50%,#ffdbdf)',t:'Sliderule plain text diffs',s:'Bringing Git-style diffs to a no-code rules engine',
+  lede:'Empowering technical users in a no-code rules engine',
+  meta:[['Role','Founding senior product designer'],['Timeline','3 weeks'],['Team','Product lead, frontend developer, backend developer, senior product designer (me)'],['Responsibilities','Led UX and interaction design from scoping to final specs, using Claude to prototype ideas for user feedback and stress-test edge cases. Partnered closely with our frontend developer to evaluate an existing diff package and adapt the design to its strengths and limits.',1]],
+  body:[
+   ['Challenge','<p>After Sliderule’s acquisition by Cash App, the user base shifted to more technical users, including ML scientists and data scientists. To better support their needs in Sliderule, we prioritized a few code features, starting with plain text diffs.</p><div class="out"><b>Outcome</b><ul><li>Support tickets regarding diffs dropped to zero within a week of launch</li><li>Diff usage increased 50%</li><li>Validated demand for more code-native features for Sliderule’s technical users</li></ul></div>'],
+   ['The problem','<p>Plain text diffs were the first code feature we released because the original diffs caused the most friction. They were UI-based, brittle, error-prone, and made it hard to see what had changed between workflow versions. Users had lost confidence in them and spent a lot of time double-checking their work before deploying. For large workflows, this was extremely cumbersome.</p><figure class="fig wide"><div class="pane scroll"><img src="img/sr-flow.webp" alt="Change request flow: create change request, check diffs before submission (friction point: cumbersome and time consuming, lost trust), submit, approver reviews, then deploy; rejected requests go back to the requester to resubmit" loading="lazy"></div></figure>'],
+   ['Process and product strategy','<p>Our users already knew Git diffs well, so I used Git’s conventions as the baseline. There was no reason to reinvent the wheel. Early conversations with our frontend developer uncovered a package we could build on, so she didn’t have to start from scratch. Speed mattered because the old diffs were a major blocker. Minimum requirements included:</p><ul><li>Clear and simple change count (additions and removals of logic)</li><li>Search functionality because large workflows were common and data connectors can pull in massive amounts of data</li><li>Diff accuracy</li></ul><p><b>Prototyping and testing with AI:</b> To move quickly, I used Claude to build interactive prototypes of diff layouts and search behaviors that I could put in front of users for feedback before committing to specs. Because accuracy was non-negotiable, I also used it to stress-test the design against edge cases, such as very large workflows, heavy data-connector output, and search across long diffs. That helped us spot the package’s search limitations early and design around them.</p>'],
+   ['Research and design','<p>I gathered feedback from our users (mainly ML and data scientists) on AI-built prototypes, which confirmed the following:</p><ul><li><b>Meeting users where they already are:</b> I kept the conventions our users trust from daily Git use—green for additions, red for removals, and line numbers. We offered both unified and side-by-side views, because preference varies by person and task, and forcing one would have created friction for a group of users we were trying to win back.</li><li><b>A change count you can trust at a glance:</b> A summary of additions and removals sits above the diff, so users can confirm “is this the change I expected?” before reading a single line.</li><li><b>Choosing the right tradeoff on search:</b> The package’s built-in search worked differently from what I had designed. Rather than drop the package or build a diff engine from scratch, we weighed what mattered most—the package’s diffs were accurate and reliable. So we kept it and tweaked its search to make it easier to use. Tweaks included match highlighting and auto-scroll to the matched locations. This let us ship fast without compromising the thing users cared about most.</li><li><b>Accuracy over polish:</b> The old diffs broke because they compared UI state. Plain text diffs compare the workflow’s underlying logic, so what users see is exactly what changed.</li></ul><figure class="fig ba"><div class="ba-grid"><div class="pane"><img src="img/sr-before.webp" alt="Before: UI-based diff showing changed workflow blocks and a decision table with a highlighted row" loading="lazy"></div><div class="pane"><img src="img/sr-after.webp" alt="After: plain text diff with search, a +50 −28 change count, unified and split views, and highlighted added and removed lines" loading="lazy"></div></div><figcaption>Before and after*</figcaption><p class="nda">*Recreated wireframes for this case study. Original designs are under NDA.</p></figure>'],
+   ['Key results','<div class="stats"><div><b>0</b><span>Diff support tickets within a week</span></div><div><b>+50%</b><span>Increased diff usage</span></div></div><p>Users adopted the new diffs immediately after launch, using them extensively for every version change. Instead of manually re-checking their work before every deployment, they could see exactly what changed and move on with confidence. The drop in tickets confirmed that users no longer needed help to understand their changes. We had rebuilt the trust the original diffs had lost.</p>'],
+   ['Reflection','<p>The biggest lesson was that good design is sometimes restraint. Reinventing the diff would have cost time and asked users to unlearn something they already trusted. Partnering with engineering early mattered just as much: knowing the package’s limits up front let us make a deliberate tradeoff instead of discovering it late. The project’s success also showed that Sliderule’s technical users wanted more code-native tools, and it paved the way for the next feature: a plain text view of entire workflows.</p>']
+  ],proto:true,protoAt:3},
+ {id:'credit-score',art:'credit',g:'#e1e9fc',t:'Cash App credit score pilot',s:'Building a credit score for the underserved',
+  lede:'Helping Cash App users build financial access beyond traditional credit scores',
+  meta:[['Role','Senior product designer'],['Timeline','4 months'],['Team','PM, data science, ML engineers, lending engineering, user research, design lead (me)'],['Responsibilities','Product strategy, UX vision, interaction design, experiment planning, cross-functional alignment']],
+  body:[
+   ['Challenge','<p>Millions of Cash App customers had little or no credit history despite consistently repaying loans. Traditional credit bureaus underestimated these users, limiting access to lending products.</p><div class="out"><b>Outcome</b><ul><li>Designed the first consumer experience for Cash App’s ML-powered alternative credit score and shipped the pilot to hundreds of users</li><li>Validated demand for alternative credit scoring</li><li>Generated learnings that informed the general availability (GA) launch</li><li>Influenced how transparency and education were integrated into future iterations</li></ul></div>'],
+   ['Background','<div class="sbs"><p>Cash App offers a few lending products to eligible users, such as Afterpay. Research uncovered that many Cash App users, who had thin files or no credit history, were scored poorly by the traditional credit bureaus. Even so, these people showed some of the highest repayment rates in the Cash App ecosystem. We had the data to show that these users are financially responsible and trustworthy, but the traditional credit system was working against them.</p><div class="stat"><b>~50M</b><span>Americans are considered to have insufficient credit history by the credit bureaus</span></div></div><div class="sbs rev"><div class="stat"><b>47M</b><span>Americans are considered to have “subprime” credit scores (300–600)</span></div><div><p>We identified a strategic opportunity to unlock lending for a population underserved by traditional credit systems. The design challenge wasn’t simply presenting a new score—it was helping users understand, trust, and improve a credit model they had never encountered before. So we created the Cash App credit score (CACS).</p><p>Read more about the research in <a class="ul lk" href="https://block.xyz/documents/modern-approach-to-credit.pdf" target="_blank" rel="noopener">Block’s whitepaper</a>.</p></div></div>'],
+   ['Designing around the model','<div class="split"><div><p>The pilot was a stripped-down version due to resourcing constraints, a short timeline, and the desire to test the concept on a few hundred users first. Within those limits, most of our decisions came from how the model worked. The key features were viewing your current score, seeing the weekly change, recommended actions to boost your score, and the lending amount unlocked based on predetermined score tiers.</p><p>As a result of these constraints, some important decisions were made to limit scope creep:</p><ul><li>We intentionally surfaced weekly deltas rather than a live score because weekly updates better matched the underlying model, which had infrastructure limitations for the pilot, while reducing confusion when scores appeared unchanged day-to-day. It was vital to communicate this clearly in the experience as users were actively boosting their score.</li><li>The recommended actions were driven by the model and surfaced ways to help boost each user’s score. The lending product included was limited to one in the Cash App ecosystem due to legal constraints and the desire to test the score first before adding more lending products. Non-lending actions were not limited, but each week presented only three actions to avoid overwhelming users and reduce the feeling of a to-do checklist.</li><li>The data visualization of the CACS was kept simple. We wanted to stay away from the typical visualization of scores (e.g., gauge, thermometer) to differentiate the CACS, but also didn’t want to spend too much time creating an original visualization and animation for the pilot. This score visualization was another opportunity to differentiate the CACS from traditional credit scores, but we needed to balance effort with novelty.</li></ul></div><figure class="fig tiers"><div class="pane"><img src="img/tiers.webp" alt="Score ranges from under 490 to 790 and up, each mapped to a Borrow amount from locked to $600" loading="lazy"></div><figcaption>Example of mapping score tiers and Borrow tiers. These are not the real tiers.</figcaption></figure></div><figure class="fig wide"><div class="pane scroll"><img src="img/userflow.webp" alt="User flow: view score, then see weekly change, take an action and unlock a Borrow tier; or see that last week unlocked a tier; or see an overdue Borrow amount that must be settled first; all lead to the Borrow applet" loading="lazy"></div><figcaption>Example of simplified user flows mapped out for the score applet.</figcaption></figure>'],
+   ['Design principles','<ol class="pr"><li><div><b>Transparency over precision</b><span>Users needed confidence more than mathematical detail.</span></div></li><li><div><b>Actionability over reporting</b><span>Every score should suggest the next best action.</span></div></li><li><div><b>Progress over perfection</b><span>Celebrate improvements rather than emphasizing low starting scores.</span></div></li></ol><figure class="fig vid"><div class="pane"><video src="media/cas-score.mp4?v=2" poster="media/cas-score-poster.jpg?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Prototype: opening the Cash App score from Money, viewing what changed this week, and adding money from a recommended action"></video></div><figcaption>Pilot prototype of the Cash App credit score applet</figcaption></figure>'],
+   ['Success metrics','<h3 class="sub">Primary</h3><ul><li>Weekly active users</li><li>Repeat visits</li><li>Recommended actions completed</li></ul><h3 class="sub">Secondary</h3><ul><li>Lending product eligibility</li><li>Borrow conversion</li><li>User understanding</li><li>Support contacts</li></ul><p>Because this was an early pilot, the team focused primarily on behavioral signals rather than long-term lending outcomes.</p>'],
+   ['Lessons learned','<p>After the pilot concluded, the UX team conducted several user interviews. We discovered that:</p><ul><li>The CACS was well received by users who are familiar with and consistently use Cash App’s lending products<ul><li>This audience leaned slightly toward younger users (under 30 years old)</li></ul></li><li>1/3 of participating users thought the CACS was the same as their FICO score</li><li>Several users desired a deeper understanding of how their score was calculated</li><li>Users with very high scores were less motivated to interact with the new feature</li></ul><p>This valuable feedback was incorporated into the next iteration of designs for the GA release the following year. What changed because of this pilot:</p><ul><li>Added clearer education distinguishing the CACS from FICO</li><li>Increased transparency into score movement</li><li>Expanded explanation of contributing behaviors</li><li>Improved incentive model for high-score users</li></ul><div class="out"><b>Personal reflection</b><p>This project fundamentally changed how I think about trust in ML-powered financial products. Accuracy alone isn’t enough. Users need to understand why a system behaves the way it does, and what they can do next. That insight shaped not only this pilot but also subsequent work on the general availability release.</p></div>']
+  ]},
+ {id:'ceto',art:'ceto',g:'#f2fff6',t:'Ceto data management platform',s:'Designing a national platform for marine stranding data',
+  lede:'A centralized online tool for collecting and managing marine mammal health and stranding data',
+  meta:[['Role','Principal product designer'],['Timeline','1.5 years'],['Team','Project manager, full-stack developer, backend developer, principal product designer (me), subject matter experts from the National Oceanic and Atmospheric Administration (NOAA) and National Fish and Wildlife Foundation (NFWF)',1],['Responsibilities','Led product strategy, UX, information architecture, interaction model, and design system for a greenfield enterprise platform. Partnered with NOAA subject matter experts, engineering, and project leadership to translate complex regulatory workflows into a scalable product used across a national network of rehabilitation organizations.',1]],
+  body:[
+   ['Challenge','<p>NOAA’s Level A form collects marine mammal stranding events. It had evolved over decades into a dense reporting artifact that encoded regulatory requirements, scientific protocols, and organizational workflows. Replacing the form wasn’t simply a digitization effort—it required translating implicit domain knowledge into a scalable product while preserving data integrity and enabling nationwide adoption.</p><div class="out"><b>Outcome</b><ul><li>Fully functioning centralized data management platform to replace the Level A form</li><li>Learnings to inform future phases/additional features</li></ul></div>'],
+   ['The problem','<p>The Level A form wasn’t simply difficult to complete. It served simultaneously as a regulatory document, scientific dataset, operational workflow, and historical archive.</p><p>Every error required NOAA staff to manually reconcile records, delaying research and increasing administrative costs. The challenge wasn’t digitizing paperwork. It was designing a platform capable of supporting multiple user types while improving data quality without increasing reporting burden.</p>'],
+   ['Product strategy','<p><b>Prioritization:</b> Given the team’s limited engineering capacity, I worked with stakeholders to separate “required for launch” functionality from enhancements that could be introduced in later phases. This allowed us to deliver a usable platform while maintaining long-term product direction.</p><p><b>Tradeoffs:</b> We had to preserve almost every field from the paper form. Rather than exposing all information simultaneously, I reorganized questions into logical sections and surfaced only information relevant to each reporting scenario to reduce cognitive load and streamline collection.</p><p>Different rehabilitation organizations had slightly different reporting practices. Instead of designing organization-specific experiences, I developed reusable interaction patterns that accommodated variation while maintaining a consistent platform.</p><p><b>Stakeholder alignment:</b> I served as the bridge between domain experts and engineering, converting complex regulatory workflows into product requirements that both groups could understand and execute against.</p><p><b>Roadmap decisions:</b> Because the platform was intended to replace a decades-old process, immediate feature completeness was less important than establishing a scalable foundation. Early roadmap decisions emphasized reusable infrastructure that could support future forms, document management, and reporting capabilities.</p><p>Discovery revealed opportunities far beyond the initial reporting workflow. Rather than expanding scope, we documented these opportunities and intentionally sequenced them into future phases to maintain delivery momentum.</p>'],
+   ['Understanding the system','<p>Before designing interfaces, I invested in understanding the underlying system. Over several months of discovery, I worked with NOAA subject matter experts to map hundreds of conditional rules, dependencies, and reporting pathways embedded in the legacy paper process. These system maps became the shared source of truth for product strategy, engineering implementation, and stakeholder alignment, allowing the team to replace a decades-old workflow with a scalable platform rather than a digital replica of a paper form.</p><p>To visualize the complexity of the Level A form and all the logic it entails, below is the PDF form and a zoomed-out flow diagram that maps out only one component of the INITIAL OBSERVATION section at the beginning of the form.</p><figure class="fig ba"><div class="ba-grid"><div class="pane"><img src="img/ceto-form-1.webp" alt="Page 1 of NOAA’s Marine Mammal Stranding Report Level A form, dense with checkboxes and fields" loading="lazy"></div><div class="pane"><img src="img/ceto-form-2.webp" alt="Page 2 of the Level A form with tag data, remarks and disclaimers" loading="lazy"></div></div><figcaption>Level A form</figcaption></figure><figure class="fig wide"><div class="pane"><img src="img/ceto-flow.webp" alt="Zoomed-out flow diagram of the branching logic for Dead at Observation and Alive at Observation, with a detail of stranding outcome options" loading="lazy"></div><figcaption>Flow diagram for CONDITION AT INITIAL OBSERVATION</figcaption></figure><p>The Level A form contained hundreds of conditional dependencies that had accumulated over decades. Documenting this logic using several separate flow diagrams similar to the one above exposed duplicated paths, contradictory requirements, opportunities to automate validation, and reusable workflow patterns. This systems model became the shared blueprint for design, engineering, and NOAA and NFWF stakeholders throughout development.</p>'],
+   ['Design','<p><b>Designing the information architecture:</b> The paper process organized information according to how it was historically documented, not how responders actually worked. I reorganized the experience around the natural progression of a case—from intake to observation, examination, documentation, and reporting—making information easier to find while preserving NOAA’s data requirements.</p><p><b>No more static forms:</b> Dynamic workflows were crucial to the overall experience. The platform needed to behave differently depending on the reported animal, condition, and event details. Customized logic reduced visual complexity while ensuring NOAA still collected complete datasets.</p><p><b>Reusable interaction patterns:</b> Because the platform would most likely continue expanding after launch, I established reusable patterns rather than one-off solutions. Rather than optimizing individual screens, I focused on interaction patterns that engineering could reuse across future modules, such as navigational components, document previews, tables, and validation. This reduced implementation effort, created consistency for users, and established a foundation for future platform growth.</p><p><b>Error prevention as a product strategy:</b> Since one of NOAA’s biggest operational pain points was correcting incomplete or inconsistent reports after submission, improving organizational data quality was a main goal. This included inline validation, conditional inputs, required fields, review screens, and confirmations.</p><p><b>Designing for future expansion:</b> While the initial release focused on digitizing the Level A reporting workflow, I intentionally designed the navigation, interaction patterns, and data model to accommodate future modules, such as additional reporting forms and expanded case management capabilities.</p><figure class="fig wide dv"><video src="media/ceto.mp4" poster="media/ceto-poster.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="Walkthrough of Ceto: the dashboard, a case record, event documents, a generated necropsy report, and the review summary"></video><figcaption>The Ceto platform showing case management, document management, auto-generated reports, and verification.</figcaption></figure>'],
+   ['Key results','<div class="stats"><div><b>90%</b><span>Adoption within 6 months of phased rollout across a national network of organizations</span></div></div><ul><li>Reduced manual data validation through dynamic logic and automated verification</li><li>Created structured data suitable for downstream scientific analysis</li><li>Established reusable platform patterns for future modules beyond the initial reporting workflow</li><li>Secured continued investment and additional phases following successful launch</li></ul>'],
+   ['Reflection','<p>This was a huge step in digitizing tedious, error-prone work at NOAA that required time-consuming manual corrections. This was essentially a very large pilot project that proved to NOAA that old paper processes could (and should) be digitized successfully. After launch, the team impressed NOAA and NFWF so much that we were contracted to add and digitize more functionality and features within the next few years. Ceto transformed a highly manual, error-prone government workflow into a scalable digital system designed for long-term scientific research, regulatory reporting, and operational decision making.</p><div class="out"><b>Personal reflection</b><p>This project fundamentally changed how I approach enterprise product design. I learned that the hardest problems aren’t interface problems—they’re organizational problems. Success depended less on designing individual screens and more on creating shared understanding across domain experts, engineering, and product stakeholders. By modeling the underlying system before designing interfaces, we reduced implementation ambiguity, accelerated engineering conversations, and created a platform that could continue evolving long after the initial release.</p></div>']
+  ]},
+ {id:'scheduling-a-payment',t:'Scheduling a payment',s:'Helping customers line up loan payments with their paydays',co:'Uplift',
+  lede:'Helping customers line up loan payments with their paydays',
+  meta:[['Role','Product manager and product designer'],['Company','Uplift']],
+  body:[
+   ['Background','<p>The Uplift user portal, like other payment platforms, had AutoPay as a feature. It could be turned on or off. Most customers opted into AutoPay because it was easy, convenient, and they typically didn’t have to worry about falling behind on their loan payments. I was in a unique position for this project because I was the product manager and product designer. I wrote the product requirements document for this feature and reviewed it with all the stakeholders, business leads, and tech leads for approval. Then, I designed the feature and held multiple design reviews with the same audience before handing off to the engineering team.</p>'],
+   ['Problem','<p>Customers with AutoPay off were falling behind and/or were not paying within the 30 days past due (DPD) window, which meant we had to report them as late to the credit bureau. It wasn’t that they didn’t ever want to pay us back, but it was more like they forgot to log in or they purposely wanted to pay later. The monthly due date was usually an arbitrary date. It was the day a customer booked their trip and took out a loan with Uplift. A lot of customers got paid on a different day from their monthly due date, so they purposely paid a few days late with accrued interest. To them, the accrued interest on each loan payment was worth it if it meant they could pay on a different date.</p><p>We also discovered (in a different project) that most of our campaigns and efforts to encourage people to turn on AutoPay had marginal effects. The majority of customers opting out of AutoPay were purposely doing so to pay on their own schedule.</p>'],
+   ['Scope','<p>Phase 1 of this project was purposely a smaller project than phase 2, to confirm that customers truly wanted and would use this feature. Plus, it was a more manageable project that didn’t require too many cross-departmental resources. In phase 1, customers with AutoPay off were given an additional scheduling feature to help with collections. Scheduling a payment (up to 30 DPD) showed an intent to pay. The 30 DPD window was chosen due to compliance restrictions and other complexities. At 31 DPD, we had to report all customers as late to the credit bureau, and they ended up in our pre-chargeoff efforts, which involved a third-party company.</p><p>Phase 2 (out of scope) would target the root of the issue, which happens at the point of sale. We would allow customers to pick their monthly due date when they take out a loan, instead of trying to fix the problem post-sale. This would be a very large project, cutting across all teams and domains.</p>'],
+   ['Success metrics','<ul><li>Customers with AutoPay off would actually use the scheduling feature (target ~50%).</li><li>Customers with AutoPay off would skip fewer payments.</li><li>Scheduled payments would increase collection efforts.</li></ul>'],
+   ['Flows and diagrams','<figure class="fig ba"><div class="ba-grid tri"><div class="pane"><img src="img/up-overview.webp?v=2" alt="Overview flow: arrive on the Loans page, click the payment button; if AutoPay is on, continue to pay today; if the loan is over 30 days past due, scheduling is not available; otherwise scheduling is available" loading="lazy"></div><div class="pane"><img src="img/up-scheduling.webp" alt="Scheduling flow: check the payment amount and date, schedule a future payment within the allowed window, retry on error, then send an email confirmation and show it in transaction history" loading="lazy"></div><div class="pane"><img src="img/up-canceling.webp" alt="Canceling a scheduled payment: expand the transaction; if it will be pulled in under 24 hours it cannot be canceled; otherwise confirm cancellation, send an email and remove it from history" loading="lazy"></div></div><figcaption>Overview flow, scheduling flow, and canceling flow</figcaption></figure><figure class="fig wide"><div class="pane scroll"><img src="img/up-comms.webp" alt="Customer communications diagram for regular monthly and final payments, showing confirmation, reminder, failure and cancellation emails along a days-past-due timeline" loading="lazy"></div><figcaption>Customer communications diagram</figcaption></figure>'],
+   ['Testing and prototyping','<p>The designs went through a few rounds of online user testing to finalize messaging, visuals, and the overall flow. After each iteration, I refined the designs further for more testing. The first draft of designs looked quite different from the final product since I ended up merging the existing “make payment” flow with the new “scheduling payment” flow due to user feedback.</p>'],
+   ['Lessons learned','<p>After the feature launched, I monitored the data closely for the first month. The key takeaways were:</p><ol><li>Numerous customers were indeed using the scheduling feature. The first customer to have scheduled a payment did so within 20 minutes of the release! There were some customers scheduling late payments each month, but the bulk of the scheduled payments were actually scheduled <em>early</em>.</li><li>The success rate of scheduled payments was the highest out of all our payment types (manual, AutoPay, and scheduled) because there was more intent when a customer schedules a payment on a specific day.</li><li>Because there were fewer failed payments, there were fewer reports to the credit bureau and better collections.</li></ol>']
+  ]},
+ {id:'point-of-sale-conversion',t:'Improving point of sale conversion',s:'Reducing drop-off in Pay Monthly checkout for Canadian partners',co:'Uplift',
+  lede:'Reducing drop-off in Pay Monthly checkout for Canadian partners',
+  meta:[['Role','Senior product designer'],['Company','Uplift'],['Product','Pay Monthly']],
+  body:[
+   ['Background','<p>Uplift’s loan product was called Pay Monthly. Users could apply in Uplift’s web application flow, which is integrated into the partner’s website, to see if they qualify for a travel loan.</p><p>The data we were collecting suggested our Canadian partners were having more difficulties converting. When we looked deeper into the data, there seemed to be two main areas where users had difficulties continuing to the next step. The first area was actually continuing from step 1 (application form) to step 2 (ESIGN consent). The second area was at the billing step where the user receives the loan offer and sets up payment information.</p>'],
+   ['Guiding users to continue','<p>This was a huge problem because if users didn’t continue to step 2, there was zero chance of conversion. After several rounds of online user testing, we discovered some users just weren’t ready to book; some users had no idea that this was a loan application; and other users were concerned because the application form requested several pieces of personal information plus the legal jargon caused potential confusion.</p><p>Therefore, we decided to perform an A/B test. Test A was the control, what was already in production. Test B would be an improved application form to address user concerns.</p><figure class="fig ba"><div class="ba-grid ab"><div><div class="pane"><img src="img/pos-test-a.webp" alt="Test A, the original Pay Monthly application form with empty fields and a Check my rate button" loading="lazy"></div><p class="lbl">Test A (control)</p></div><div><div class="pane"><img src="img/pos-test-b.webp" alt="Test B, the improved form with the header Let’s get a rate that is personalized for you, a credit score reassurance with Learn more, and an agreement checkbox above Check my rate" loading="lazy"></div><p class="lbl">Test B (improved design)</p></div></div></figure><p>The goals of Test B were to:</p><ol><li>Make it more “friendly,” so potential users weren’t scared away or worried about applying.</li><li>Provide more information about Uplift Pay Monthly, so users understood that this was a loan application.</li><li>Make it easier for users to agree to the appropriate documents to continue with the rest of the application flow.</li></ol><p>Goals 1 and 2 were addressed by adding the blue header “Let’s get a rate that is personalized for you!” and the subheader “Checking your rate won’t impact your credit score. <u>Learn more</u>”. The copy in the header was purposefully made more casual with excitement. In addition, specific words/phrases like “rate” and “checking your rate won’t impact your credit score” made it more obvious that this was a loan, but that it wouldn’t impact their credit score at this point. “<u>Learn more</u>” triggered a popup that provided more information about the product, Pay Monthly. The checkbox above the CTA addressed Goal 3. Based on the online user testing findings and competitive research, the standard for loan application flows that involve agreeing to documents was a checkbox with the agreement statement or just the agreement statement. To reduce friction and keep the standard that users were accustomed to seeing, the checkbox and accompanying statement were the best course of action.</p><p>The A/B test ran for a few weeks. The main takeaway from the data collected was that Test B was well-received. There was a small bump in conversion for Test B. Success!</p>'],
+   ['Guiding users to accept','<p>The executives made a business decision a while ago to remove credit cards as a form of payment. To replace the credit card option, we implemented linking bank accounts (ACH/EFT). So the two payment method options were debit card and bank account. After we rolled out ACH/EFT to the Canadian partners and removed credit cards, we saw some drastic drops in conversion at the billing step.</p><p>One of the Canadian commercial leads saw the payment methods implemented and notified us that Canadians use different terminology for debit cards, which may have caused confusion and abandonment. Another reason for the drastic drops was that credit cards were a major form of payment, so eliminating one would, of course, cause a dip in conversion.</p><p>Nonetheless, to boost conversion, instead of using “Debit card”, we updated the debit card option to “Visa Debit or Debit Mastercard”. In addition, we added extra copy to provide more guidance on selecting a payment method. After about a month of monitoring and evaluating data, conversion at this step slowly increased. Plus, the number of card errors we received decreased.</p><figure class="fig"><div class="pane"><img src="img/pos-billing.webp" alt="Billing details listing two ways to pay, with the payment method set to Visa Debit or Debit Mastercard" loading="lazy" style="max-width:480px"></div><figcaption>Added payment guidance copy and updated payment method terminology.</figcaption></figure>'],
+   ['Lessons learned','<p>These two efforts reminded me how important content design is in UX design. Just by including a few lines of copy (and displaying it in an easy-to-read format), changing payment method titles, and rethinking competitive standards, conversion increased in both projects. It just shows how critical clear and concise messaging is and how visual/UI design can be a vessel for communication.</p>']
+  ]}
+];
+const order=['credit-score','sliderule-diffs','ceto','scheduling-a-payment','point-of-sale-conversion'];
+const cases=order.map(id=>allCases.find(c=>c.id===id));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const frame=(c,vt)=>`<div class="frame"${vt?` style="view-transition-name:f-${c.id}"`:''}><img src="${art[c.art]}" alt="${c.t} screens" loading="lazy"></div>`;
+
+
+$('#more').innerHTML=cases.slice(3).map(c=>`<a class="mr" href="#${c.id}"><div><h3>${c.t}</h3><p>${c.s}</p></div><span class="mm">${c.co}</span><span class="arr">→</span></a>`).join('');
+$('#stack').innerHTML=cases.slice(0,3).map((c,i)=>`<a class="pc" href="#${c.id}" style="--i:${i};--g:${c.g};background:url('${art[c.art]}') center bottom/100% auto no-repeat,${c.g}"><div class="tilt"><div class="top"><div><h3>${c.t}</h3><p>${c.s}</p></div><span class="arr">→</span></div>${frame(c,true)}</div></a>`).join('');
+
+if(fine&&!reduce)$$('.pc').forEach(el=>{
+ const t=el.querySelector('.tilt');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform=`perspective(1200px) rotateY(${x*4}deg) rotateX(${-y*3}deg)`});
+ el.addEventListener('pointerleave',()=>t.style.transform='');
+});
+
+const OLDW=['workflow: transaction_risk_review','','inputs: [transaction_id, customer_id, amount, merchant_category]','','connectors: [','  {name: customer_profile, source: internal_db, fields: [account_age_days, prior_disputes, verified_identity]}',']','','steps: [','  {id: velocity_check, type: rule, condition: transactions_last_24h > 10, output: velocity_flag = true},','  {id: amount_check, type: rule, condition: amount > 5000, output: high_amount_flag = true},','  {id: new_account_check, type: rule, condition: customer_profile.account_age_days < 30, output: new_account_flag = true},','  {id: risk_score, type: score, weights: {velocity_flag: 30, high_amount_flag: 25, new_account_flag: 20}}',']','','decision: [','  {if: risk_score >= 60, then: review},','  {else: approve}',']'];
+const NEWW=['workflow: transaction_risk_review','','inputs: [transaction_id, customer_id, amount, merchant_category, device_id]','','connectors: [','  {name: customer_profile, source: internal_db, fields: [account_age_days, prior_disputes, verified_identity]},','  {name: device_signals, source: device_intel_api, fields: [is_new_device, ip_country_mismatch]}',']','','steps: [','  {id: velocity_check, type: rule, condition: transactions_last_24h > 10, output: velocity_flag = true},','  {id: amount_check, type: rule, condition: amount > 3000, output: high_amount_flag = true},','  {id: new_account_check, type: rule, condition: customer_profile.account_age_days < 30, output: new_account_flag = true},','  {id: device_check, type: rule, condition: device_signals.is_new_device and device_signals.ip_country_mismatch, output: device_flag = true},','  {id: risk_score, type: score, weights: {velocity_flag: 30, high_amount_flag: 25, new_account_flag: 20, device_flag: 25}}',']','','decision: [','  {if: risk_score >= 70, then: decline},','  {if: risk_score >= 50, then: review},','  {else: approve}',']'];
+function lineDiff(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Int16Array(m+1));for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);const r=[];let i=0,j=0;while(i<n&&j<m){if(a[i]===b[j]){r.push({t:'=',o:i+1,n:j+1,s:a[i]});i++;j++}else if(d[i+1][j]>=d[i][j+1]){r.push({t:'-',o:i+1,s:a[i]});i++}else{r.push({t:'+',n:j+1,s:b[j]});j++}}while(i<n){r.push({t:'-',o:i+1,s:a[i]});i++}while(j<m){r.push({t:'+',n:j+1,s:b[j]});j++}return r}
+const DF=lineDiff(OLDW,NEWW);
+const escH=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const hl=(s,q)=>{if(!q)return escH(s);let out='',i=0,k;const lo=s.toLowerCase(),ql=q.toLowerCase();while((k=lo.indexOf(ql,i))>-1){out+=escH(s.slice(i,k))+'<mark>'+escH(s.slice(k,k+q.length))+'</mark>';i=k+q.length}return out+escH(s.slice(i))};
+const protoHTML=`<section class="cs proto rv" id="s-try"><h2>Try it</h2><p>Compare two versions of a workflow the way Sliderule users could. Search to jump between matches, and switch between unified and split views.</p>
+<div class="dtool"><div class="dbar"><div class="dgrp"><label class="dsearch"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="dq" type="search" placeholder="Search" aria-label="Search the diff" autocomplete="off"><span id="dhit" aria-live="polite"></span></label><span class="dnav"><button id="dprev" aria-label="Previous match">\u2191</button><button id="dnext" aria-label="Next match">\u2193</button></span></div><div class="dgrp dr"><span class="dcount"><span class="p">+${DF.filter(x=>x.t==='+').length}</span> <span class="m">\u2212${DF.filter(x=>x.t==='-').length}</span></span><span class="tog" role="group" aria-label="View"><button id="dvu" aria-pressed="true">Unified</button><button id="dvs" aria-pressed="false">Split</button></span></div></div>
+<div class="dmeta"><span><b>Proposed:</b> version 1920</span><span><b>Current:</b> version 1826</span></div><div class="dv" id="dv"></div></div>
+<p class="note">Sample workflow recreated for this case study.</p></section>`;
+function initDiff(){
+ let mode='u',q='',cur=0;const dv=$('#dv');
+ const cell=(x,side)=>{if(!x)return '<div class="dl e"><span class="ln"></span><span class="sg"></span><span class="tx"></span></div>';const c=x.t==='+'?'a':x.t==='-'?'d':'';const num=side==='o'?x.o:side==='n'?x.n:'';return `<div class="dl ${c}"><span class="ln">${num||''}</span><span class="sg">${x.t==='='?'':x.t==='+'?'+':'\u2212'}</span><span class="tx">${hl(x.s,q)}</span></div>`};
+ const draw=()=>{
+  if(mode==='u')dv.innerHTML=DF.map(x=>{const c=x.t==='+'?'a':x.t==='-'?'d':'';return `<div class="dl u ${c}"><span class="ln">${x.o||''}</span><span class="ln">${x.n||''}</span><span class="sg">${x.t==='='?'':x.t==='+'?'+':'\u2212'}</span><span class="tx">${hl(x.s,q)}</span></div>`}).join('');
+  else{const rows=[];for(let i=0;i<DF.length;){if(DF[i].t==='='){rows.push([DF[i],DF[i]]);i++;continue}const dl=[],ad=[];while(i<DF.length&&DF[i].t==='-')dl.push(DF[i++]);while(i<DF.length&&DF[i].t==='+')ad.push(DF[i++]);for(let k=0;k<Math.max(dl.length,ad.length);k++)rows.push([dl[k],ad[k]])}
+   dv.innerHTML=rows.map(([l,r])=>`<div class="sr">${cell(l,'o')}${cell(r,'n')}</div>`).join('')}
+  dv.classList.toggle('dsplit',mode==='s');go(0,false)};
+ const go=(i,scroll=true)=>{const ms=[...dv.querySelectorAll('mark')];ms.forEach(m=>m.classList.remove('cur'));$('#dhit').textContent=q?(ms.length?`${(cur=((i%ms.length)+ms.length)%ms.length)+1} of ${ms.length}`:'No matches'):'';if(ms.length&&q){const m=ms[cur];m.classList.add('cur');if(scroll){const r=m.getBoundingClientRect(),c=dv.getBoundingClientRect();dv.scrollTo({top:dv.scrollTop+r.top-c.top-dv.clientHeight/2,behavior:reduce?'auto':'smooth'})}}};
+ $('#dq').oninput=e=>{q=e.target.value.trim();cur=0;draw();go(0)};
+ $('#dq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go(cur+(e.shiftKey?-1:1))}};
+ $('#dnext').onclick=()=>go(cur+1);$('#dprev').onclick=()=>go(cur-1);
+ const setM=m=>{mode=m;$('#dvu').setAttribute('aria-pressed',m==='u');$('#dvs').setAttribute('aria-pressed',m==='s');draw()};
+ $('#dvu').onclick=()=>setM('u');$('#dvs').onclick=()=>setM('s');
+ draw();
+}
+
+const markLd=()=>$$('.fig img:not(.ld),.frame img:not(.ld)').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ld')},true);
+document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ld')},true);
+setInterval(markLd,1500);
+let tocIO;
+const lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-label','Enlarged image');lb.innerHTML='<img alt=""><button aria-label="Close">×</button>';document.body.appendChild(lb);
+const closeLb=()=>lb.classList.remove('on');
+function openLb(img){const i=lb.querySelector('img');i.src=img.src;i.alt=img.alt;lb.classList.toggle('big',img.naturalWidth>innerWidth*1.6&&img.naturalWidth>1800);lb.scrollTo(0,0);lb.classList.add('on');lb.querySelector('button').focus()}
+lb.onclick=closeLb;addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+function renderCase(c){
+ const i=cases.indexOf(c),n=cases[(i+1)%cases.length];
+ const secs=[['s-over','Overview']];c.body.forEach((b,j)=>{secs.push(['s-'+j,b[0]]);if(c.proto&&j===(c.protoAt??c.body.length-1))secs.push(['s-try','Try it'])});
+ $('#case').innerHTML=`<a class="back" href="#work">← All work</a>
+ <header class="chead"><h1>${c.t}</h1><p class="lede">${c.lede}</p>${c.art?frame(c,true):''}</header>
+ <div class="cbody"><div>
+ <section class="cs rv" id="s-over" style="max-width:none"><dl class="meta">${c.meta.map(([k,v,w])=>`<div${w?' class="mw"':''}><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
+ ${c.body.map(([h,p],j)=>`<section class="cs rv" id="s-${j}"><h2>${h}</h2>${p.startsWith('<')?p:`<p>${p}</p>`}</section>`+(c.proto&&j===(c.protoAt??c.body.length-1)?protoHTML:'')).join('')}
+ </div><nav class="toc" aria-label="Contents">${secs.map(([id,l])=>`<a href="#${c.id}" data-s="${id}">${l}</a>`).join('')}</nav></div>
+ <div class="next"><a class="back" href="#work" style="margin:0">← All work</a><a class="n" href="#${n.id}"><small>Next project</small>${n.t} →</a></div>`;
+ $('#case').dataset.p=c.id;
+ if(reduce)$$('#case video').forEach(v=>{v.removeAttribute('autoplay');v.pause();v.controls=true});
+ $$('#case .fig img').forEach(img=>{img.classList.add('zoomable');img.onclick=()=>openLb(img);const p=img.closest('.pane');if(p&&!p.querySelector('.zi')){const b=document.createElement('button');b.className='zi';b.setAttribute('aria-label','Enlarge image');b.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';b.onclick=e=>{e.stopPropagation();openLb(img)};p.appendChild(b)}});
+ $$('.toc a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.s).scrollIntoView({behavior:reduce?'auto':'smooth'})});
+ if(tocIO)tocIO.disconnect();
+ tocIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('.toc a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+ secs.forEach(([id])=>tocIO.observe(document.getElementById(id)));
+ if(c.proto)initDiff();
+}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+
+let ticking=false;
+function onScroll(){
+ if(ticking)return;ticking=true;
+ requestAnimationFrame(()=>{
+  ticking=false;
+  if(reduce||$('#home-view').hidden)return;
+  const cards=$$('.pc');
+  cards.forEach((el,i)=>{
+   const nx=cards[i+1];
+   if(!nx){el.style.transform='';el.style.filter='';return}
+   const gap=nx.getBoundingClientRect().top-el.getBoundingClientRect().top;
+   const k=Math.min(1,Math.max(0,1-(gap-16)/el.offsetHeight));
+   el.style.transform=`scale(${(1-.05*k).toFixed(4)})`;
+   el.style.filter=`brightness(${(1-.08*k).toFixed(3)})`;
+  });
+ });
+}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+
+let first=true;
+function route(){
+ const h=location.hash.slice(1),c=cases.find(x=>x.id===h);
+ const apply=()=>{
+  const ab=h==='about';
+  $('#about-view').hidden=!ab;
+  if(c){renderCase(c);$('#home-view').hidden=true;$('#case-view').hidden=false;scrollTo(0,0)}
+  else if(ab){$('#home-view').hidden=true;$('#case-view').hidden=true;$('#case').innerHTML='';scrollTo(0,0)}
+  else{
+   $('#case-view').hidden=true;$('#home-view').hidden=false;$('#case').innerHTML='';
+   if(h==='work')document.getElementById(h).scrollIntoView();else if(!first)scrollTo(0,0);
+  }
+  watch();onScroll();markLd();
+ };
+ if(first||reduce||!document.startViewTransition)apply();else document.startViewTransition(apply);
+ first=false;
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
