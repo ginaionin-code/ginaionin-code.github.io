@@ -427,6 +427,7 @@ addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onS
 let first=true;
 function route(){
  const h=location.hash.slice(1),c=cases.find(x=>x.id===h);
+ if(h&&!c&&!['home','work','about'].includes(h)&&/(^|\.)ginaionin\.com$/.test(location.hostname)){location.replace('/404.html');return}
  const apply=()=>{
   const ab=h==='about';
   $('#about-view').hidden=!ab;
