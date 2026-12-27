@@ -230,7 +230,7 @@ button{cursor:pointer}
       <li><b>1</b><span>Pick a plant from the drawer, then tap or drag across the bed.</span></li>
       <li><b>2</b><span>Red squares mean bad neighbors. Green dots show where a plant would thrive.</span></li>
       <li><b>3</b><span>It uses square-foot gardening: each 1 × 1 ft square holds a set number of plants, shown in its corner.</span></li>
-      <li><b>4</b><span>On your phone, tap Share → Add to Home Screen to install it as an app. It works offline.</span></li>
+      <li><b>4</b><span>On your phone, use Add to Home Screen in Safari or Chrome to install it as an app. It works offline.</span></li>
     </ul>
     <a class="back" href="/">← Back to ginaionin.com</a>
   </section>
@@ -505,7 +505,7 @@ $('#sheet').addEventListener('click',e=>{const a=e.target.closest('.act');if(!a)
  if(k==='install'){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
   if(window.top!==window){openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">This preview is shown inside another page, so installing from here would add that page instead.</p><p class="note">Open <b>ginaionin.com/garden</b> directly in your browser, then add it to your home screen from there.</p>`);return}
   if(window.__bip){window.__bip.prompt();window.__bip=null;closeSheet()}
-  else openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">${ios?'In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'Open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.'}</p><p class="note">Once it’s installed, The Garden Patch opens full-screen and works offline.</p>`)}
+  else openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">${ios?(/CriOS/.test(navigator.userAgent)?'In Chrome, tap the <b>Share</b> button in the address bar, then <b>Add to Home Screen</b>.':'Tap the <b>Share</b> button, then <b>Add to Home Screen</b>. This works in Safari, Chrome and most other iPhone browsers.'):'Open your browser menu (⋮) and choose <b>Install app</b> or <b>Add to Home screen</b>.'}</p><p class="note">Once it’s installed, The Garden Patch opens full-screen and works offline.</p>`)}
 });
 $('#sel').onclick=()=>{if(tool!=='erase')openSheet(detail(tool,false))};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
