@@ -153,6 +153,7 @@ button{cursor:pointer}
 .ring .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
 .score b{font:400 34px/1 "Newsreader",Georgia,serif}
 .score p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.hnote{margin:8px 6px 0;color:var(--mute);font-size:12.5px;line-height:1.45}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .stat b{display:block;font:400 28px/1 "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
 .stat span{font-size:12.5px;color:var(--mute)}
@@ -253,8 +254,8 @@ button{cursor:pointer}
           <div class="h2">Harmony</div>
           <div class="card score">
             <svg class="ring" viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="40"/><circle class="fg" id="ring" cx="50" cy="50" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
-            <div><b id="hScore">–</b><p id="hText">Plant a few squares to see how well your bed gets along.</p></div>
-          </div>
+            <div><b id="hScore">–</b><p id="hText">Plant a few squares to see how well your bed gets along.</p></div></div>
+          <p class="hnote">Based on squares that touch, including corners. Good companions raise the score and bad neighbors lower it. Plants with no known relationship, or the same plant side by side, don’t count either way.</p>
           <div class="grid2">
             <div class="card stat"><b id="sSq">0</b><span>of 32 squares</span></div>
             <div class="card stat"><b id="sPl">0</b><span>plants</span></div>
@@ -535,7 +536,7 @@ function render(){
  $('#hScore').textContent=score===null?'–':score+'%';
  $('#ring').style.strokeDashoffset=251.3*(1-(score||0)/100);
  $('#ring').style.stroke=score!==null&&score<70?'var(--bad)':'var(--good)';
- $('#hText').textContent=score===null?'Plant a few squares to see how well your bed gets along.':score>=95?'Your bed is in great harmony.':score>=80?'Mostly happy neighbors, with a few to sort out.':'Several plants are fighting. Check the conflicts below.';
+ $('#hText').textContent=score===null?(planted.length?'None of your neighbors are known companions or rivals yet. Try planting a few friends side by side.':'Plant a few squares to see how well your bed gets along.'):score>=95?'Your bed is in great harmony.':score>=80?'Mostly happy neighbors, with a few to sort out.':'Several plants are fighting. Check the conflicts below.';
  $('#sSq').textContent=planted.length;$('#sPl').textContent=plants;$('#sGood').textContent=A.good;$('#sBad').textContent=A.nbad;
  $('#sisters').classList.toggle('on',A.sis);
  const iss=Object.entries(A.bad);

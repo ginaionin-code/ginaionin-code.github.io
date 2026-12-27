@@ -1,5 +1,5 @@
 // Keeps The Garden Patch working offline. Bump the version when the app changes.
-const CACHE = 'garden-v9';
+const CACHE = 'garden-v10';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
