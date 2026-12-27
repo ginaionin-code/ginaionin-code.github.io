@@ -89,11 +89,31 @@ nav .me,nav ul a{white-space:nowrap}
 .mr:hover .arr{transform:translateX(5px)}
 .mr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){.mr{grid-template-columns:minmax(0,1fr) auto}.mr .mm{grid-row:2;grid-column:1}}
+.play{margin-top:clamp(64px,9vw,110px);width:min(100%,calc((100svh - 240px)*1.333));margin-inline:auto}
+.play h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.pcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,64px);align-items:center;padding:clamp(28px,5vw,56px) clamp(24px,5vw,56px) 0;border-radius:24px;background:light-dark(#f4efe7,#1d1916);text-decoration:none;color:inherit;overflow:hidden}
+.pcard .txt{padding-bottom:clamp(28px,5vw,56px)}
+.pcard .k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.pcard h3{font-size:clamp(26px,3.2vw,36px);margin:0 0 12px}
+.pcard p{color:var(--mute);margin:0 0 22px;max-width:40ch}
+.pcard .go{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500}
+.pcard .go span{transition:transform .4s var(--ease)}
+.pcard .shot{width:clamp(180px,22vw,240px);align-self:end;border-radius:28px 28px 0 0;overflow:hidden;box-shadow:0 0 0 6px light-dark(#1b1b1b,#2a2a2a),0 30px 60px -20px rgb(0 0 0/.35);margin:6px 6px 0;padding-top:14px;background:light-dark(#f4efe7,#14110f);transform:translateY(14px);transition:transform .6s var(--ease)}
+.pcard .shot img{display:block;width:100%;height:auto;aspect-ratio:560/1000;object-fit:cover;object-position:top}
+.pcard:hover .shot{transform:translateY(0)}
+.pcard:hover .go span{transform:translate(3px,-3px)}
+.pcard:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:600px){.pcard{grid-template-columns:1fr;padding-bottom:0}.pcard .txt{padding-bottom:0}.pcard .shot{justify-self:center;width:min(220px,70%)}}
 </style>
 <section class="wrap work" id="work">
 <header><h2>Selected work</h2></header>
 <div class="stack" id="stack"></div>
 <div class="more rv"><h2>More work</h2><div id="more"></div></div>
+<div class="play rv"><h2>Playground</h2>
+<a class="pcard" href="/garden/" target="_blank" rel="noopener" data-goatcounter-click="garden-patch" data-goatcounter-title="Garden Patch opened">
+  <div class="txt"><p class="k">Personal project</p><h3>The Garden Patch</h3><p>A pocket planner for my raised bed. Plant a 4 × 8 ft bed and it flags neighbors that don’t get along, using companion-planting rules. Installable as an app, and it works offline.</p><span class="go">Try it <span>↗</span></span></div>
+  <div class="shot"><picture><source srcset="img/garden-patch-dark.webp" media="(prefers-color-scheme: dark)"><img src="img/garden-patch-light.webp" alt="The Garden Patch app showing a planted raised bed and a plant drawer" loading="lazy" width="560" height="1000"></picture></div>
+</a></div>
 </section>
 </main>
 
