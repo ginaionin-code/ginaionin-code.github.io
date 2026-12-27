@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Garden Patch – a bed planner by Gina Ionin</title>
+<meta name="description" content="Plan a 4×8 ft raised bed with companion planting. A personal project by Gina Ionin.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4efe7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110f" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Garden Patch">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --page:light-dark(#ffffff,#0c0c0c);
+ --bg:light-dark(#f4efe7,#14110f);--surface:light-dark(#ffffff,#1d1916);--surface2:light-dark(#faf7f2,#231e1a);
+ --ink:light-dark(#1d1a16,#efeae3);--mute:light-dark(#77706a,#9d958d);--line:light-dark(#e6ded3,#2f2823);
+ --soil:light-dark(#e9dccb,#2b231d);--soil2:light-dark(#dccbb5,#3a2f27);--bedbg:light-dark(#c9b49a,#4a3c31);
+ --good:light-dark(#2f7d4a,#82d69c);--goodbg:light-dark(#e2f2e6,#17301f);
+ --bad:light-dark(#c2410c,#ff9b78);--badbg:light-dark(#fdebe2,#3b2117);
+ --accent:light-dark(#2f6b45,#9fdcb2);
+ --ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.3,1.4,.5,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--page);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+.serif{font-family:"Newsreader",Georgia,serif}
+
+/* ---------- desktop showcase ---------- */
+.stage{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(40px,6vw,96px);max-width:1120px;margin:0 auto;padding:48px clamp(20px,4vw,40px)}
+.intro .kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+.intro h1{font:400 clamp(40px,5vw,60px)/1.02 "Newsreader",Georgia,serif;letter-spacing:-.02em;margin:0 0 16px}
+.intro p{color:var(--mute);max-width:46ch;margin:0 0 16px}
+.intro ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15px}
+.intro li b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--goodbg);color:var(--good);font-size:13px;font-weight:600}
+.intro .back{display:inline-block;margin-top:8px;color:var(--mute);font-size:14px}
+.phone{width:390px;height:844px;border-radius:56px;padding:12px;background:light-dark(#1b1b1b,#2a2a2a);box-shadow:0 40px 80px -30px rgb(0 0 0/.45),inset 0 0 0 2px light-dark(#333,#444)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:var(--bg)}
+.phone .notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:110px;height:32px;border-radius:20px;background:#000;z-index:50}
+.phone #app{--safe-top:52px;--safe-bot:20px}
+
+/* ---------- full-screen on phones / installed ---------- */
+@media (max-width:760px){
+ body{background:var(--bg);overscroll-behavior:none}
+ .stage{display:block;padding:0;max-width:none;height:100%}
+ .intro{display:none}
+ .phone{width:auto;height:100%;border-radius:0;padding:0;background:none;box-shadow:none}
+ .phone .screen{border-radius:0}
+ .phone .notch{display:none}
+ .phone #app{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px)}
+}
+@media (display-mode:standalone){.intro{display:none}}
+
+/* ---------- app ---------- */
+#app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);user-select:none;-webkit-user-select:none}
+.appbar{padding:calc(var(--safe-top) + 6px) 16px 8px;display:flex;align-items:center;gap:8px}
+.appbar .ttl{flex:1;min-width:0}
+.appbar .ttl b{display:block;font:500 26px/1.05 "Newsreader",Georgia,serif;letter-spacing:-.01em}
+.appbar .ttl span{font-size:12.5px;color:var(--mute)}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:var(--surface);display:grid;place-items:center;box-shadow:0 1px 0 var(--line);transition:transform .2s var(--ease),opacity .2s}
+.ib:active{transform:scale(.92)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib.off{opacity:0;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.views{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .25s var(--ease),transform .3s var(--ease)}
+.view.on{opacity:1;pointer-events:auto;transform:none}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 24px}
+
+/* strip */
+.strip{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.pill{flex:none;height:28px;padding:0 11px;border-radius:999px;background:var(--surface);border:0;font-size:12.5px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 0 var(--line);font-variant-numeric:tabular-nums}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.pill.good{background:var(--goodbg);color:var(--good)}
+
+/* bed */
+.bedwrap{flex:1;min-height:0;display:grid;place-items:center;padding:0 16px 10px;container-type:size}
+#v-bed{overflow-y:auto;overscroll-behavior:contain}
+#v-bed .bedwrap{min-height:330px}
+#v-bed .drawer,#v-bed .strip{flex:none}
+.bed{width:min(100cqw,100cqh*4/7.6);height:auto;aspect-ratio:4/7.6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:5px;padding:7px;border-radius:18px;background:var(--bedbg);box-shadow:inset 0 2px 0 rgb(255 255 255/.15),0 10px 24px -14px rgb(60 40 20/.5);touch-action:none}
+.cell{position:relative;border:0;border-radius:10px;padding:0;background:var(--soil);box-shadow:inset 0 -2px 0 var(--soil2);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.cell .e{font-size:clamp(20px,6.4vw,28px);line-height:1}
+.ico{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.26em;margin:-.06em 0}.ico svg{display:block;width:100%;height:100%}
+.phone .cell .e{font-size:26px}
+.cell .q{position:absolute;right:4px;bottom:2px;font-size:10px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cell.good{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--good) 50%,transparent),inset 0 -2px 0 var(--soil2)}
+.cell.bad{background:var(--badbg);box-shadow:inset 0 0 0 2px var(--bad)}
+.cell .hint{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%}
+.cell .hint.g{background:var(--good)}.cell .hint.b{background:var(--bad)}
+.cell.pop .e{animation:pop .38s var(--spring)}
+.cell.flash{animation:flash .5s ease 3}
+
+/* drawer */
+.drawer{background:var(--surface);border-top:1px solid var(--line);padding:10px 0 6px}
+.dtools{display:flex;align-items:center;gap:6px;padding:0 16px 10px;min-height:40px}
+.fchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;--fl:0px;--fr:0px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%)}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;height:30px;padding:0 12px;border-radius:999px;border:0;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;transition:background .2s,color .2s}
+.fchip[aria-pressed="true"]{background:var(--ink);color:var(--surface);box-shadow:none}
+.sbtn{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center}
+.sbtn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.dsearch{display:none;flex:1;min-width:0;height:30px;border-radius:999px;border:0;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line);padding:0 12px;font-size:14px;outline:none;user-select:text;-webkit-user-select:text}
+.dcancel{display:none;flex:none;border:0;background:none;color:var(--accent);font-weight:500;font-size:14px;padding:0 2px}
+.drawer.searching .fchips,.drawer.searching .sbtn{display:none}
+.drawer.searching .dsearch,.drawer.searching .dcancel{display:block}
+.tile[hidden]{display:none}
+.cell{min-width:0;min-height:0;overflow:hidden}
+.cell .e{height:58%;width:auto;aspect-ratio:1;display:grid;place-items:center;transform:translate(-7%,-7%)}
+.cell .ico{width:100%;height:100%;margin:0}
+.tile .ico{width:1.35em;height:1.35em;vertical-align:middle;margin:0}
+.tiles .nomatch{flex:none;font-size:13px;color:var(--mute);padding:18px 4px}
+.sel{display:flex;align-items:center;gap:10px;padding:0 16px 10px;border:0;background:none;width:100%;text-align:left}
+.sel .big{font-size:28px;line-height:1;width:36px;text-align:center}
+.sel .meta{flex:1;min-width:0}
+.sel .meta b{display:block;font-weight:600;font-size:15px}
+.sel .meta span{display:block;font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sel .more{font-size:13px;color:var(--accent);font-weight:500;flex:none}
+.tiles{display:flex;gap:8px;overflow-x:auto;padding:2px 16px 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+.tiles::-webkit-scrollbar{display:none}
+.tile{flex:none;width:62px;border:0;background:none;padding:0;display:grid;justify-items:center;gap:4px;scroll-snap-align:start}
+.tile .sq{width:54px;height:54px;border-radius:16px;background:var(--surface2);display:grid;place-items:center;font-size:26px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--spring),box-shadow .2s,background .2s}
+.tile .lb{font-size:11px;color:var(--mute);white-space:nowrap;max-width:62px;overflow:hidden;text-overflow:ellipsis}
+.tile[aria-pressed="true"] .sq{background:var(--goodbg);box-shadow:inset 0 0 0 2px var(--accent);transform:translateY(-2px)}
+.tile[aria-pressed="true"] .lb{color:var(--ink);font-weight:500}
+.tile.erase .sq{font-size:20px}
+
+/* tab bar */
+.tabbar{display:flex;background:var(--surface);border-top:1px solid var(--line);padding:6px 8px calc(var(--safe-bot) + 6px)}
+.tab{flex:1;border:0;background:none;display:grid;justify-items:center;gap:2px;padding:4px 0;font-size:11px;color:var(--mute);position:relative}
+.tab svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected="true"]{color:var(--accent)}
+.tab .dot{position:absolute;top:0;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-size:10.5px;font-weight:600;display:none;place-items:center;font-variant-numeric:tabular-nums}
+.tab .dot.on{display:grid;animation:pop .35s var(--spring)}
+
+/* insights */
+.h2{font:500 12px/1 "Instrument Sans";letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:18px 4px 10px}
+.card{background:var(--surface);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.score{display:flex;align-items:center;gap:16px}
+.ring{width:86px;height:86px;flex:none}
+.ring circle{fill:none;stroke-width:9}
+.ring .tr{stroke:var(--soil)}
+.ring .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
+.score b{font:400 34px/1 "Newsreader",Georgia,serif}
+.score p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.stat b{display:block;font:400 28px/1 "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--mute)}
+.sisters{display:none;margin-top:10px;background:var(--goodbg);color:var(--good);font-size:14px}
+.sisters.on{display:block}
+.issue{width:100%;text-align:left;border:0;background:var(--surface);border-radius:14px;box-shadow:0 1px 0 var(--line);padding:12px 14px;margin-bottom:8px;font-size:14.5px;display:flex;gap:10px;align-items:center}
+.issue div{flex:1}
+.issue small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.issue .go{color:var(--bad);font-size:13px;font-weight:500}
+.none{color:var(--mute);font-size:14px;margin:0}
+
+/* plants library */
+.view#v-lib .scroll{padding-top:0}
+.search{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 10px}
+.search input{width:100%;height:42px;border-radius:12px;border:0;background:var(--surface);box-shadow:0 1px 0 var(--line);padding:0 14px 0 38px;font-size:15px;outline:none;user-select:text;-webkit-user-select:text;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2399918a' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:18px;background-position:12px center}
+.h2.cat{display:flex;justify-content:space-between;margin:14px 4px 8px}.h2.cat:first-of-type{margin-top:6px}.h2.cat span{font-weight:400}
+.plant{background:var(--surface);border-radius:16px;margin-bottom:8px;box-shadow:0 1px 0 var(--line);overflow:hidden}
+.plant>button{width:100%;border:0;background:none;display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left}
+.plant .em{font-size:28px;width:34px;text-align:center}
+.plant .nm{flex:1}
+.plant .nm b{display:block;font-weight:600;font-size:15px}
+.plant .nm span{font-size:12.5px;color:var(--mute)}
+.plant .chev{color:var(--mute);transition:transform .25s var(--ease)}
+.plant.open .chev{transform:rotate(90deg)}
+.plant .body{display:none;padding:0 14px 14px}
+.plant.open .body{display:block}
+.plant .body p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.lbl{font-size:12px;color:var(--mute);margin:10px 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--goodbg);color:var(--good)}
+.tag.b{background:var(--badbg);color:var(--bad)}
+.tag.n{background:var(--surface2);color:var(--mute)}
+.cta{margin-top:12px;width:100%;height:42px;border-radius:12px;border:0;background:var(--accent);color:var(--surface);font-weight:600;font-size:14.5px}
+
+/* sheet + toast */
+.scrim{position:absolute;inset:0;background:rgb(0 0 0/.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:24px 24px 0 0;padding:10px 16px calc(var(--safe-bot) + 16px);transform:translateY(105%);transition:transform .35s var(--ease);max-height:78%;overflow-y:auto}
+.sheet.on{transform:none}
+.grabzone{margin:-10px -16px 4px;padding:10px 0 12px;touch-action:none;cursor:grab}
+.grab{width:38px;height:5px;border-radius:3px;background:var(--line);margin:0 auto}
+.sheet h3{font:400 24px/1.1 "Newsreader",Georgia,serif;margin:4px 4px 12px}
+.act{width:100%;border:0;background:var(--surface2);border-radius:14px;padding:14px 16px;text-align:left;font-size:15px;margin-bottom:8px;display:flex;gap:12px;align-items:center}
+.act small{display:block;color:var(--mute);font-size:12.5px}
+.act.danger{color:var(--bad)}
+.sheet .note{font-size:13px;color:var(--mute);margin:12px 4px 0}
+.sheet .note a{color:inherit}
+.toast{position:absolute;left:16px;right:16px;z-index:15;bottom:calc(var(--toast-bottom,170px));background:var(--ink);color:var(--bg);border-radius:14px;padding:11px 12px 11px 14px;display:flex;align-items:center;gap:10px;font-size:14px;transform:translateY(12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .3s var(--ease)}
+.toast.on{opacity:1;transform:none;pointer-events:auto}
+.toast span{flex:1}
+.toast button{border:0;background:none;color:inherit;font-weight:600;font-size:14px;padding:4px 6px;text-decoration:underline;text-underline-offset:3px}
+
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+@keyframes flash{50%{transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="intro">
+    <p class="kicker">Playground · personal project</p>
+    <h1>The Garden Patch</h1>
+    <p>A pocket planner for a 4 × 8 ft raised bed. I grow vegetables at home (with supervision from my chickens), and I wanted a quick way to see which plants get along.</p>
+    <ul>
+      <li><b>1</b><span>Pick a plant from the drawer, then tap or drag across the bed.</span></li>
+      <li><b>2</b><span>Red squares mean bad neighbors. Green dots show where a plant would thrive.</span></li>
+      <li><b>3</b><span>On your phone, tap Share → Add to Home Screen to install it as an app. It works offline.</span></li>
+    </ul>
+    <a class="back" href="/">← Back to ginaionin.com</a>
+  </section>
+
+  <div class="phone"><div class="screen"><div class="notch"></div>
+  <div id="app">
+    <header class="appbar">
+      <div class="ttl"><b>The Garden Patch</b><span id="sub">4 × 8 ft raised bed</span></div>
+      <button class="ib" id="undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button class="ib" id="menu" aria-label="More options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg></button>
+    </header>
+
+    <div class="views">
+      <section class="view on" id="v-bed" aria-label="Bed">
+        <div class="strip" id="strip"></div>
+        <div class="bedwrap"><div class="bed" id="bed" role="grid" aria-label="Raised bed, 4 by 8 squares"></div></div>
+        <div class="drawer">
+          <button class="sel" id="sel"></button>
+          <div class="dtools">
+            <button class="sbtn" id="dsBtn" aria-label="Search plants"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/></svg></button>
+            <div class="fchips" id="fchips" role="toolbar" aria-label="Plant categories"></div>
+            <input class="dsearch" id="dsIn" type="search" placeholder="Search plants" aria-label="Search plants in drawer">
+            <button class="dcancel" id="dsX">Cancel</button>
+          </div>
+          <div class="tiles" id="tiles" role="toolbar" aria-label="Plants"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-ins" aria-label="Insights">
+        <div class="scroll">
+          <div class="h2">Harmony</div>
+          <div class="card score">
+            <svg class="ring" viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="40"/><circle class="fg" id="ring" cx="50" cy="50" r="40" stroke-dasharray="251.3" stroke-dashoffset="251.3" transform="rotate(-90 50 50)"/></svg>
+            <div><b id="hScore">–</b><p id="hText">Plant a few squares to see how well your bed gets along.</p></div>
+          </div>
+          <div class="grid2">
+            <div class="card stat"><b id="sSq">0</b><span>of 32 squares</span></div>
+            <div class="card stat"><b id="sPl">0</b><span>plants</span></div>
+            <div class="card stat"><b id="sGood" style="color:var(--good)">0</b><span>good pairings</span></div>
+            <div class="card stat"><b id="sBad" style="color:var(--bad)">0</b><span>conflicts</span></div>
+          </div>
+          <div class="card sisters" id="sisters"><span id="sisIco"></span> <b>Three Sisters!</b> Corn, beans and squash are growing together, the classic trio.</div>
+          <div class="h2">Conflicts</div>
+          <div id="issues"></div>
+        </div>
+      </section>
+
+      <section class="view" id="v-lib" aria-label="Plants">
+        <div class="scroll">
+          <div class="search"><input id="q" type="search" placeholder="Search plants" aria-label="Search plants"></div>
+          <div id="lib"></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="tabbar" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-v="v-bed"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 3v18M4 9h16M4 15h16"/></svg>Bed</button>
+      <button class="tab" role="tab" aria-selected="false" data-v="v-ins"><svg viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 11c0-4 3-7 8-7 0 5-3 8-8 7Z"/><path d="M12 14c0-3-2.5-5.5-7-5.5 0 4 2.5 6 7 5.5Z"/></svg>Insights<span class="dot" id="badDot"></span></button>
+      <button class="tab" role="tab" aria-selected="false" data-v="v-lib"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>Plants</button>
+    </nav>
+
+    <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  </div>
+  </div></div>
+</div>
+
+<script>
+(function(){
+const P={
+ tomato:{n:'Tomato',e:'',q:1,d:'Loves sun and a sturdy cage. One per square.'},
+ pepper:{n:'Pepper',e:'',q:1,d:'Warm-season and compact. One per square.'},
+ basil:{n:'Basil',e:'',q:4,d:'The classic tomato sidekick.'},
+ carrot:{n:'Carrot',e:'',q:16,d:'Tiny footprint, so sixteen fit in a square.'},
+ onion:{n:'Onion',e:'',q:9,d:'Its smell confuses pests, but beans and peas dislike it.'},
+ garlic:{n:'Garlic',e:'',q:9,d:'Plant in fall, harvest in summer.'},
+ lettuce:{n:'Lettuce',e:'',q:4,d:'Happy in the shade of taller plants.'},
+ beans:{n:'Bush beans',e:'',q:9,d:'Adds nitrogen to the soil for its neighbors.'},
+ peas:{n:'Peas',e:'',q:8,d:'A cool-season climber that also feeds the soil.'},
+ cucumber:{n:'Cucumber',e:'',q:2,d:'Give it something to climb.'},
+ squash:{n:'Squash',e:'',q:1,d:'Big leaves shade out weeds. Needs room.'},
+ corn:{n:'Corn',e:'',q:4,d:'Plant in a block so it pollinates well.'},
+ broccoli:{n:'Broccoli',e:'',q:1,d:'A cool-season brassica and a heavy feeder.'},
+ strawberry:{n:'Strawberry',e:'',q:4,d:'A perennial that spreads by runners.'},
+ marigold:{n:'Marigold',e:'',q:4,d:'A pest-deterring flower that gets along with nearly everything.'},
+ spinach:{n:'Spinach',e:'',q:9,d:'A quick cool-season green. Pick outer leaves as it grows.'},
+ chard:{n:'Swiss chard',e:'',q:4,d:'Colorful stems and a long harvest, spring through fall.'},
+ kale:{n:'Kale',e:'',q:1,d:'A hardy brassica that gets sweeter after a frost.'},
+ zucchini:{n:'Zucchini',e:'',q:1,d:'One plant goes a long way. Give it room to sprawl.'},
+ eggplant:{n:'Eggplant',e:'',q:1,d:'A heat-loving nightshade. Likes full sun.'},
+ shallots:{n:'Shallots',e:'',q:4,d:'A mild allium. Each bulb multiplies into a cluster.'},
+ cauliflower:{n:'Cauliflower',e:'',q:1,d:'A cool-season brassica that likes steady water.'},
+ potato:{n:'Potatoes',e:'',q:1,d:'Hill soil around the stems as they grow.'},
+ dill:{n:'Dill',e:'',q:1,d:'Feathery and tall. Its flowers draw in helpful insects.'},
+ parsley:{n:'Parsley',e:'',q:4,d:'A slow starter that keeps producing all season.'},
+ cilantro:{n:'Cilantro',e:'',q:9,d:'Prefers cool weather and bolts quickly in heat.'},
+ nasturtium:{n:'Nasturtium',e:'',q:4,d:'An edible flower that lures aphids away from crops.'},
+ sunflower:{n:'Sunflower',e:'',q:1,d:'A living trellis that brings in pollinators.'},
+ cantaloupe:{n:'Cantaloupe',e:'',q:1,d:'A sweet melon that needs heat and room to vine.'},
+ watermelon:{n:'Watermelon',e:'',q:1,d:'Needs a long, hot summer and plenty of space.'}
+};
+const ICONS={"tomato": "<path d=\"M16 9c-6.5 0-12 4.5-12 10.5S9 30 16 30s12-4.5 12-10.5S22.5 9 16 9Z\" fill=\"#e53935\"/><ellipse cx=\"10.5\" cy=\"16.5\" rx=\"3\" ry=\"2\" fill=\"#ef7270\" transform=\"rotate(-30 10.5 16.5)\"/><path d=\"M16 12.5 10.5 10l3.5-.6-1.4-3.4L16 8l3.4-2-1.4 3.4 3.5.6Z\" fill=\"#43a047\"/><path d=\"M16 8V4\" stroke=\"#43a047\" stroke-width=\"2\" stroke-linecap=\"round\"/>", "pepper": "<path d=\"M9 11c-3 1-4 5-3.5 9 .6 5 3.5 9 6.5 9 1.5 0 2.5-1 4-1s2.5 1 4 1c3 0 5.9-4 6.5-9 .5-4-.5-8-3.5-9-2-.7-3.5.5-7 .5S11 10.3 9 11Z\" fill=\"#e53935\"/><path d=\"M16 13v15\" stroke=\"#c62828\" stroke-width=\"1.2\"/><path d=\"M10 14.5c-1.2 2.5-1.2 6 .3 9\" stroke=\"#ef7270\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M11.5 11.5c1-2.5 8-2.5 9 0-3 .8-6 .8-9 0Z\" fill=\"#43a047\"/><path d=\"M16 10c0-3 1-5 3.5-6\" stroke=\"#43a047\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>", "basil": "<path d=\"M16 30V18\" stroke=\"#3f7f34\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M16 19C9 19 4.5 14 5.5 7c7 0 11.5 5 10.5 12Z\" fill=\"#43a047\"/><path d=\"M16 19c-1-7 3.5-12 10.5-12 1 7-3.5 12-10.5 12Z\" fill=\"#4caf50\"/><path d=\"M16 15.5c-3.3-4-3.3-9 0-12.5 3.3 3.5 3.3 8.5 0 12.5Z\" fill=\"#66bb6a\"/><path d=\"M15 18 9 10M17 18l6-8M16 14V6\" stroke=\"#b9e0bb\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>", "carrot": "<path d=\"M18.6 9.2c2.3-1.2 5.3 1 4.4 3.8L8 29c-1 .9-2.7-.4-1.9-1.6Z\" fill=\"#fb8c00\"/><path d=\"M14.5 14.5l2.6 1.4M11.5 18.5l2.6 1.4M9 22.5l2.2 1.2\" stroke=\"#e65100\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><path d=\"M20.5 9.5c-1.2-3-.3-6 2-7.5M21.8 10.4c2-2.8 5-3 7.2-1.8M21.5 9.8c2.2-1.3 3-4.3 2-6.8\" stroke=\"#43a047\" stroke-width=\"2.1\" fill=\"none\" stroke-linecap=\"round\"/>", "onion": "<path d=\"M16 5c-1 3-11 6-11 14 0 6 5 10 11 10s11-4 11-10c0-8-10-11-11-14Z\" fill=\"#d9a05b\"/><path d=\"M16 6c-4 4-6 8-6 13s2 8 4 10M16 6c4 4 6 8 6 13s-2 8-4 10M16 7v22\" stroke=\"#b9783a\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M8.5 15c-1.3 2.5-1.3 5.5 0 8\" stroke=\"#ecc28b\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M16 5V2\" stroke=\"#8d6e3f\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M13 29.3l-1.2 1.7M16 29.5v1.8M19 29.3l1.2 1.7\" stroke=\"#c4a882\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>", "garlic": "<path d=\"M16 4c-1 4-11 6-11 14 0 6 5 10.5 11 10.5S27 24 27 18c0-8-10-10-11-14Z\" fill=\"#e6d9c8\"/><path d=\"M16 5.5c-2 4-9 6.5-9 12.5 0 4.5 3 8 7 9.5 1-3 2-8 2-22Z\" fill=\"#f7f1ea\"/><path d=\"M16 6c-3 4-5 8-5 12s1.4 7.5 3.4 10M16 6c3 4 5 8 5 12s-1.4 7.5-3.4 10M16 7v21\" stroke=\"#c9b69e\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"M8.2 20.5c.8 3 2.8 5 5 6\" stroke=\"#e9c3ce\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M16 4.5V1.8\" stroke=\"#b7a58a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M13 28.6l-1.1 1.8M16 28.8v2M19 28.6l1.1 1.8\" stroke=\"#c4b49b\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>", "lettuce": "<path d=\"M12 30C6 28 4 22 5 15s3-10 5-11c1 6 2 14 2 26Z\" fill=\"#689f38\"/><path d=\"M20 30c6-2 8-8 7-15s-3-10-5-11c-1 6-2 14-2 26Z\" fill=\"#7cb342\"/><path d=\"M16 30c-5 0-7-6-7-13S12 3 16 2c4 1 7 8 7 15s-2 13-7 13Z\" fill=\"#9ccc65\"/><path d=\"M16 29V6\" stroke=\"#eef6e2\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M16 13l-3-2.5M16 18l3-2.5M16 23l-3-2.5\" stroke=\"#dcedc8\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M8.6 27C7.6 21 7.6 14 8.6 8M23.4 27c1-6 1-13 0-19\" stroke=\"#c5e1a5\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\"/>", "beans": "<path d=\"M7 6.5c-2.6 1.6-1.4 6.2 1.8 11 4 6 9.4 10 15.4 11 2 .3 3.2-1.4 2-2.4-6-2.2-10.2-6.4-13.2-11.4C11 10.6 9.6 5 7 6.5Z\" fill=\"#43a047\"/><g fill=\"#66bb6a\"><circle cx=\"9.6\" cy=\"12.8\" r=\"2.1\"/><circle cx=\"13.2\" cy=\"18.4\" r=\"2.1\"/><circle cx=\"17.8\" cy=\"22.8\" r=\"2.1\"/></g><path d=\"M7 6.5 4.8 3\" stroke=\"#33691e\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>", "peas": "<path d=\"M3.5 12.5c4 11 16.5 15 25 9.5-6.5-1-12.5-3-16.5-7-3.2-3.2-5.5-4.6-8.5-2.5Z\" fill=\"#558b2f\"/><path d=\"M6.5 13.5c4 6 12 9 18.5 8\" fill=\"none\" stroke=\"#7cb342\" stroke-width=\"5.4\" stroke-linecap=\"round\"/><g fill=\"#aed581\"><circle cx=\"9\" cy=\"15.4\" r=\"2.5\"/><circle cx=\"13.6\" cy=\"18.2\" r=\"2.5\"/><circle cx=\"18.6\" cy=\"19.9\" r=\"2.5\"/><circle cx=\"23.3\" cy=\"20.5\" r=\"2.2\"/></g><path d=\"M3.8 12.4 2.5 9.2\" stroke=\"#33691e\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>", "cucumber": "<g transform=\"rotate(35 16 16)\"><rect x=\"2.5\" y=\"10.5\" width=\"27\" height=\"11\" rx=\"5.5\" fill=\"#7cb342\"/><path d=\"M7 14.2h18M7 17.8h18\" stroke=\"#558b2f\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g fill=\"#e6f2d5\"><circle cx=\"8.5\" cy=\"16\" r=\"1\"/><circle cx=\"13.5\" cy=\"15.4\" r=\"1\"/><circle cx=\"18.5\" cy=\"16.6\" r=\"1\"/><circle cx=\"23.5\" cy=\"16\" r=\"1\"/></g></g>", "squash": "<ellipse cx=\"16\" cy=\"19\" rx=\"12.5\" ry=\"10\" fill=\"#f57c00\"/><ellipse cx=\"16\" cy=\"19\" rx=\"7.5\" ry=\"10\" fill=\"#fb8c00\"/><ellipse cx=\"16\" cy=\"19\" rx=\"2.8\" ry=\"10\" fill=\"#f57c00\"/><path d=\"M9 16c-1 2-1 5 .5 7\" stroke=\"#ffb74d\" stroke-width=\"1.8\" stroke-linecap=\"round\" fill=\"none\"/><path d=\"M16 9.5c0-3 1.2-5 3.5-6.2\" stroke=\"#5d7a2e\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/>", "corn": "<path d=\"M20 4c4 1 6 4 5 8l-7 14c-1.5 3-5 4-7.5 2.5s-3-5-1.5-7.8L16 6c1-1.6 2.5-2.3 4-2Z\" fill=\"#fdd835\"/><path d=\"M14.6 9.2l8.2 3.6M12.6 13.4l8.4 3.8M10.6 17.6l8.2 3.7M9 21.8l7.4 3.3M17.4 5.6l6.4 2.8M18.6 4.6l-7.4 22\" stroke=\"#f9a825\" stroke-width=\"1.1\" stroke-linecap=\"round\"/><path d=\"M4 30.5c1-6.5 3.2-10.4 7.4-12.6-1 5-1.8 8.3-.8 12.6Z\" fill=\"#7cb342\"/><path d=\"M8 30.5c4.4-1 9.4-4.2 12.4-9.4-.9 5.4-4 8.4-8.3 10.2Z\" fill=\"#558b2f\"/>", "broccoli": "<path d=\"M13 30.5l1.2-11h3.6l1.2 11Z\" fill=\"#9ccc65\"/><path d=\"M14.5 21l-4-3M17.5 21l4-3\" stroke=\"#9ccc65\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><g fill=\"#2e7d32\"><circle cx=\"9.5\" cy=\"14\" r=\"5.6\"/><circle cx=\"22.5\" cy=\"14\" r=\"5.6\"/><circle cx=\"16\" cy=\"9\" r=\"6.2\"/><circle cx=\"16\" cy=\"15.5\" r=\"5\"/></g><g fill=\"#43a047\"><circle cx=\"11.5\" cy=\"11\" r=\"1.9\"/><circle cx=\"18\" cy=\"7.6\" r=\"1.9\"/><circle cx=\"21.5\" cy=\"14\" r=\"1.8\"/><circle cx=\"14\" cy=\"15.8\" r=\"1.7\"/><circle cx=\"8\" cy=\"15.6\" r=\"1.4\"/></g>", "strawberry": "<path d=\"M16 30c-6-2-11.5-9-11.5-15 0-3 3-5 6.2-4.2 2 .5 3.6 1 5.3 1s3.3-.5 5.3-1c3.2-.8 6.2 1.2 6.2 4.2 0 6-5.5 13-11.5 15Z\" fill=\"#e53935\"/><ellipse cx=\"11\" cy=\"16\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"16\" cy=\"16\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"21\" cy=\"16\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"13.5\" cy=\"20\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"18.5\" cy=\"20\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"16\" cy=\"24.5\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"9.5\" cy=\"20.5\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><ellipse cx=\"22.5\" cy=\"20.5\" rx=\".7\" ry=\"1.1\" fill=\"#ffe082\"/><path d=\"M16 12.5 9.5 10l4.2-1.2-2-3.6 4.3 2.4 4.3-2.4-2 3.6 4.2 1.2Z\" fill=\"#43a047\"/><path d=\"M16 7.5V4\" stroke=\"#43a047\" stroke-width=\"2\" stroke-linecap=\"round\"/>", "marigold": "<g fill=\"#f57c00\"><circle cx=\"16\" cy=\"6.5\" r=\"4.2\"/><circle cx=\"24.5\" cy=\"10.8\" r=\"4.2\"/><circle cx=\"24.5\" cy=\"20.8\" r=\"4.2\"/><circle cx=\"16\" cy=\"25.5\" r=\"4.2\"/><circle cx=\"7.5\" cy=\"20.8\" r=\"4.2\"/><circle cx=\"7.5\" cy=\"10.8\" r=\"4.2\"/></g><circle cx=\"16\" cy=\"16\" r=\"9\" fill=\"#ffa000\"/><circle cx=\"16\" cy=\"16\" r=\"5.6\" fill=\"#ffca28\"/><circle cx=\"16\" cy=\"16\" r=\"2.4\" fill=\"#f57c00\"/>", "spinach": "<path d=\"M16 30V17\" stroke=\"#3d7a35\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M15.5 19C6 20 1 13 2 3c10-1 15 6 13.5 16Z\" fill=\"#2e7d32\"/><path d=\"M16.5 17C15 7 21 1 30 2c1 10-4 16-13.5 15Z\" fill=\"#388e3c\"/><path d=\"M14.5 18 5 6M17.5 16 27 5\" stroke=\"#a5d6a7\" stroke-width=\"1.3\" stroke-linecap=\"round\"/>", "chard": "<path d=\"M11 30 15 12M21 30 18 12\" stroke=\"#d81b60\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M15 13C7 13 3.5 6 6.5 1.8c6.5 0 10.5 5 8.5 11.2Z\" fill=\"#388e3c\"/><path d=\"M18 13c-1-7 3-11.2 9.5-10.2 2 5.2-2 10.2-9.5 10.2Z\" fill=\"#2e7d32\"/><path d=\"M14 12 8.5 4.5M19 12l5.5-6.5\" stroke=\"#f06292\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>", "kale": "<g fill=\"#2f6b4f\"><circle cx=\"16\" cy=\"7.5\" r=\"5.2\"/><circle cx=\"9.8\" cy=\"11.8\" r=\"5.2\"/><circle cx=\"22.2\" cy=\"11.8\" r=\"5.2\"/><circle cx=\"8.8\" cy=\"18\" r=\"4.8\"/><circle cx=\"23.2\" cy=\"18\" r=\"4.8\"/><circle cx=\"16\" cy=\"15\" r=\"7.2\"/></g><g fill=\"#3f8a63\"><circle cx=\"12.5\" cy=\"9.8\" r=\"2.3\"/><circle cx=\"20\" cy=\"15\" r=\"2.3\"/><circle cx=\"11.5\" cy=\"18\" r=\"2.1\"/></g><path d=\"M16 30.5V8.5\" stroke=\"#9ccfae\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><path d=\"M16 13.5l-4.2-3M16 17.5l4.2-3M16 21l-4.2-2\" stroke=\"#9ccfae\" stroke-width=\"1.4\" stroke-linecap=\"round\"/>", "zucchini": "<g transform=\"rotate(-40 16 16)\"><rect x=\"2.5\" y=\"10.5\" width=\"25\" height=\"11\" rx=\"5.5\" fill=\"#2e6b2f\"/><rect x=\"5\" y=\"12.2\" width=\"19.5\" height=\"3.2\" rx=\"1.6\" fill=\"#4c8f3f\" opacity=\".9\"/><g fill=\"#a8d08d\"><circle cx=\"10\" cy=\"18.2\" r=\"1\"/><circle cx=\"16\" cy=\"17.6\" r=\"1\"/><circle cx=\"21.5\" cy=\"18.4\" r=\"1\"/></g><rect x=\"26.5\" y=\"13.8\" width=\"4.2\" height=\"4.4\" rx=\"1.1\" fill=\"#8d6e3f\"/></g>", "eggplant": "<path d=\"M21 9c4.4 2 6.4 7.4 4.2 12.6-2.4 6-9.6 9.2-14.6 7-4-2-5-6.2-3-9.2 2-3 5-4 7-7 1.6-2.4 3.8-4.4 6.4-3.4Z\" fill=\"#7b3fa0\"/><path d=\"M10.6 23.6c2.2 1.2 5.4 0 7.4-2.2\" stroke=\"#a46cc7\" stroke-width=\"2.1\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M18.5 9.5c1-3.2 5.4-4.4 7.6-2.2-1.1 0-2.1 1.1-2.1 2.2 1.1 0 2.2 1.1 2.2 3.2-2.2-1.1-4.3-1.3-7.7-3.2Z\" fill=\"#558b2f\"/><path d=\"M23.4 6.6l2-3.6\" stroke=\"#558b2f\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>", "shallots": "<path d=\"M10 9c-1 3-6.2 6-6.2 12a6.2 6.2 0 0 0 12.4 0C16.2 15 11 12 10 9Z\" fill=\"#b5654f\"/><path d=\"M21 6c-1 4-7.2 7-7.2 14a7.2 7.2 0 0 0 14.4 0C28.2 13 22 10 21 6Z\" fill=\"#c97a5f\"/><path d=\"M21 7c0 5-3 8-3 13M21 7c0 5 3 8 3 13\" stroke=\"#e7a98f\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"M10 9V4M21 6V2\" stroke=\"#7a9a4a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M18 27.6l-1.1 2M21 27.9v2.3M24 27.6l1.1 2\" stroke=\"#d9c3a5\" stroke-width=\"1.1\" stroke-linecap=\"round\"/>", "cauliflower": "<path d=\"M3.5 17.5c2 8.5 8.5 12 12.5 12s10.5-3.5 12.5-12c-4 2.2-8.5 3.2-12.5 3.2s-8.5-1-12.5-3.2Z\" fill=\"#43a047\"/><path d=\"M6 19c3 6.5 7 8.5 10 8.5\" stroke=\"#2e7d32\" stroke-width=\"1.3\" fill=\"none\"/><g fill=\"#f3ead2\"><circle cx=\"10.6\" cy=\"14\" r=\"5.3\"/><circle cx=\"21.4\" cy=\"14\" r=\"5.3\"/><circle cx=\"16\" cy=\"9.6\" r=\"5.8\"/><circle cx=\"16\" cy=\"16\" r=\"5.2\"/></g><g fill=\"#dccfa8\"><circle cx=\"13\" cy=\"9.8\" r=\"1.4\"/><circle cx=\"19\" cy=\"11.8\" r=\"1.4\"/><circle cx=\"9.8\" cy=\"15\" r=\"1.3\"/><circle cx=\"17\" cy=\"17\" r=\"1.3\"/><circle cx=\"22.4\" cy=\"15\" r=\"1.2\"/></g>", "potato": "<path d=\"M5.5 13c2-5.4 9.4-7.4 15.6-6.4s8.6 6.6 6.4 12.6-9.4 9.4-15.6 8.4S3.5 18.4 5.5 13Z\" fill=\"#c69563\"/><ellipse cx=\"12\" cy=\"12.5\" rx=\"4.5\" ry=\"2.2\" fill=\"#d9ad7c\" transform=\"rotate(-15 12 12.5)\"/><g fill=\"#8d6340\"><circle cx=\"10.6\" cy=\"16.4\" r=\"1.1\"/><circle cx=\"19.5\" cy=\"12\" r=\"1.1\"/><circle cx=\"22.4\" cy=\"19\" r=\"1.1\"/><circle cx=\"14.6\" cy=\"22\" r=\"1.1\"/></g>", "dill": "<path d=\"M16 30.5V12\" stroke=\"#5b8f3a\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M16 12 7.5 6M16 12l8.5-6M16 12V4.5M16 18l-7.5-4.2M16 18l7.5-4.2M16 23.5l-6.5-3.2M16 23.5l6.5-3.2\" stroke=\"#6aa84f\" stroke-width=\"1.4\" stroke-linecap=\"round\"/><g fill=\"#e8c547\"><circle cx=\"7.5\" cy=\"6\" r=\"2.1\"/><circle cx=\"24.5\" cy=\"6\" r=\"2.1\"/><circle cx=\"16\" cy=\"4.2\" r=\"2.3\"/><circle cx=\"11.5\" cy=\"3.6\" r=\"1.7\"/><circle cx=\"20.5\" cy=\"3.6\" r=\"1.7\"/></g>", "parsley": "<path d=\"M16 30.5 10.5 17M16 30.5l5.5-13.5M16 30.5V15\" stroke=\"#4e8f3a\" stroke-width=\"2\" stroke-linecap=\"round\"/><g fill=\"#3f9142\"><circle cx=\"8.5\" cy=\"13\" r=\"4.6\"/><circle cx=\"12\" cy=\"7.8\" r=\"4.1\"/><circle cx=\"16\" cy=\"11\" r=\"5.1\"/><circle cx=\"20\" cy=\"7.4\" r=\"4.1\"/><circle cx=\"23.5\" cy=\"13\" r=\"4.6\"/></g><g fill=\"#66bb6a\"><circle cx=\"11\" cy=\"10.4\" r=\"1.9\"/><circle cx=\"17\" cy=\"8.4\" r=\"1.9\"/><circle cx=\"22\" cy=\"12\" r=\"1.8\"/><circle cx=\"8\" cy=\"14.2\" r=\"1.5\"/></g>", "cilantro": "<path d=\"M16 30.5V15M16 23l-7-6M16 21l7-6\" stroke=\"#5b8f3a\" stroke-width=\"1.9\" stroke-linecap=\"round\"/><path d=\"M16 3c-3.5 0-5.5 2.5-4.5 5.5-3.5 0-4.5 3.5-2.3 5.6 2.2 2 5.5 1 6.8-1 1.3 2 4.6 3 6.8 1 2.2-2.1 1.2-5.6-2.3-5.6 1-3-1-5.5-4.5-5.5Z\" fill=\"#4caf50\"/><path d=\"M8 12c-3.5 0-5.5 2.5-4.3 5 1.3 3 4.6 3 6.6 1 0-2.6-1-6-2.3-6Z\" fill=\"#43a047\"/><path d=\"M24 10c3.5 0 5.5 2.5 4.3 5-1.3 3-4.6 3-6.6 1 0-2.6 1-6 2.3-6Z\" fill=\"#43a047\"/><path d=\"M16 5.5v8M13 10l3 3 3-3\" stroke=\"#b9e0bb\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\"/>", "nasturtium": "<circle cx=\"11\" cy=\"20\" r=\"9.2\" fill=\"#5c9e45\"/><path d=\"M11 20l-5-6M11 20l7-4M11 20v9.2M11 20l-8.2 2M11 20l8 3\" stroke=\"#a8d08d\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><path d=\"M23 16v12.5\" stroke=\"#5c9e45\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><g fill=\"#f57c00\"><circle cx=\"22.5\" cy=\"7.5\" r=\"4.7\"/><circle cx=\"27.3\" cy=\"11\" r=\"4.1\"/><circle cx=\"18\" cy=\"11.8\" r=\"4.1\"/><circle cx=\"23.5\" cy=\"14.5\" r=\"4.1\"/></g><circle cx=\"23\" cy=\"11\" r=\"2.3\" fill=\"#ffca28\"/>", "sunflower": "<ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(0 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(30 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(60 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(90 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(120 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(150 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(180 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(210 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(240 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(270 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(300 16 16)\"/><ellipse cx=\"16\" cy=\"6\" rx=\"2.6\" ry=\"5\" fill=\"#fbc02d\" transform=\"rotate(330 16 16)\"/><circle cx=\"16\" cy=\"16\" r=\"6.5\" fill=\"#6d4c41\"/><circle cx=\"19.2\" cy=\"16.0\" r=\".7\" fill=\"#a1887f\"/><circle cx=\"17.6\" cy=\"18.8\" r=\".7\" fill=\"#a1887f\"/><circle cx=\"14.4\" cy=\"18.8\" r=\".7\" fill=\"#a1887f\"/><circle cx=\"12.8\" cy=\"16.0\" r=\".7\" fill=\"#a1887f\"/><circle cx=\"14.4\" cy=\"13.2\" r=\".7\" fill=\"#a1887f\"/><circle cx=\"17.6\" cy=\"13.2\" r=\".7\" fill=\"#a1887f\"/>", "cantaloupe": "<circle cx=\"16\" cy=\"17.5\" r=\"12\" fill=\"#d9b779\"/><path d=\"M8 9.5c3 4 3 12 0 16M14 6c2 6 2 17 0 23M20 6.2c-1.5 6-1.5 17 0 22.6M25.8 10.5c-2.5 4-2.5 10 0 14M4.6 15.5c7.2 2 15.4 2 22.8 0M5 21.5c7.2 2 14.8 2 22 0\" stroke=\"#b08f55\" stroke-width=\"1.1\" fill=\"none\"/><ellipse cx=\"11\" cy=\"12\" rx=\"3.5\" ry=\"2\" fill=\"#e8cd98\" transform=\"rotate(-30 11 12)\"/><path d=\"M16 5.6V2.6\" stroke=\"#6d8a3a\" stroke-width=\"2\" stroke-linecap=\"round\"/>", "watermelon": "<g transform=\"translate(0 2.5)\"><path d=\"M2.5 11a13.5 13.5 0 0 0 27 0Z\" fill=\"#43a047\"/><path d=\"M4.6 11a11.4 11.4 0 0 0 22.8 0Z\" fill=\"#dcedc8\"/><path d=\"M6.2 11a9.8 9.8 0 0 0 19.6 0Z\" fill=\"#ef5350\"/><g fill=\"#3e2723\"><ellipse cx=\"11\" cy=\"14.2\" rx=\".85\" ry=\"1.25\"/><ellipse cx=\"16\" cy=\"15.8\" rx=\".85\" ry=\"1.25\"/><ellipse cx=\"21\" cy=\"14.2\" rx=\".85\" ry=\"1.25\"/><ellipse cx=\"13.4\" cy=\"18.6\" rx=\".85\" ry=\"1.25\"/><ellipse cx=\"18.6\" cy=\"18.6\" rx=\".85\" ry=\"1.25\"/></g></g>"};
+Object.keys(P).forEach(k=>{P[k].e='<span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">'+ICONS[k]+'</svg></span>'});
+const CATS=[['Vegetables',['beans','broccoli','carrot','cauliflower','corn','cucumber','eggplant','garlic','kale','lettuce','onion','peas','pepper','potato','shallots','spinach','chard','squash','tomato','zucchini']],
+ ['Herbs',['basil','cilantro','dill','parsley']],['Flowers',['marigold','nasturtium','sunflower']],['Fruit',['cantaloupe','strawberry','watermelon']]];
+const GOOD=[['tomato','basil'],['tomato','carrot'],['tomato','onion'],['tomato','garlic'],['tomato','marigold'],['tomato','lettuce'],['pepper','basil'],['pepper','onion'],['pepper','carrot'],['pepper','marigold'],
+ ['carrot','onion'],['carrot','lettuce'],['carrot','peas'],['carrot','garlic'],['onion','lettuce'],['onion','broccoli'],['onion','strawberry'],['lettuce','strawberry'],['beans','corn'],['beans','squash'],
+ ['beans','carrot'],['beans','cucumber'],['beans','strawberry'],['beans','marigold'],['corn','squash'],['corn','cucumber'],['corn','peas'],['peas','cucumber'],['cucumber','marigold'],['squash','marigold'],
+ ['garlic','strawberry'],['garlic','broccoli'],['broccoli','marigold'],
+ ['spinach','strawberry'],['spinach','cauliflower'],['spinach','eggplant'],['spinach','kale'],['spinach','broccoli'],
+ ['chard','beans'],['chard','onion'],['chard','shallots'],['chard','garlic'],['chard','kale'],['chard','cauliflower'],['chard','broccoli'],
+ ['kale','onion'],['kale','garlic'],['kale','shallots'],['kale','marigold'],['kale','potato'],
+ ['cauliflower','onion'],['cauliflower','garlic'],['cauliflower','shallots'],['cauliflower','marigold'],['cauliflower','potato'],
+ ['zucchini','beans'],['zucchini','corn'],['zucchini','marigold'],
+ ['eggplant','beans'],['eggplant','marigold'],['eggplant','pepper'],
+ ['shallots','carrot'],['shallots','tomato'],['shallots','lettuce'],['shallots','pepper'],['shallots','broccoli'],
+ ['potato','beans'],['potato','corn'],['potato','marigold'],['potato','broccoli'],
+ ['dill','cucumber'],['dill','lettuce'],['dill','onion'],['dill','corn'],
+ ['parsley','tomato'],['parsley','corn'],['parsley','pepper'],
+ ['cilantro','spinach'],['cilantro','beans'],['cilantro','peas'],['cilantro','lettuce'],
+ ['nasturtium','cucumber'],['nasturtium','squash'],['nasturtium','zucchini'],['nasturtium','beans'],['nasturtium','kale'],['nasturtium','broccoli'],['nasturtium','cauliflower'],['nasturtium','potato'],['nasturtium','tomato'],['nasturtium','cantaloupe'],['nasturtium','watermelon'],
+ ['sunflower','cucumber'],['sunflower','corn'],['sunflower','cantaloupe'],
+ ['cantaloupe','corn'],['cantaloupe','marigold'],['watermelon','corn'],['watermelon','marigold']];
+const BAD=[['tomato','corn','They share a pest, the corn earworm'],['tomato','broccoli','Both are heavy feeders and compete'],['onion','beans','Alliums stunt bean growth'],['onion','peas','Alliums stunt pea growth'],
+ ['garlic','beans','Alliums stunt bean growth'],['garlic','peas','Alliums stunt pea growth'],['broccoli','strawberry','Strawberries slow brassica growth'],
+ ['kale','strawberry','Strawberries slow brassica growth'],['cauliflower','strawberry','Strawberries slow brassica growth'],
+ ['kale','tomato','Tomatoes stunt brassicas'],['cauliflower','tomato','Tomatoes stunt brassicas'],
+ ['shallots','beans','Alliums stunt bean growth'],['shallots','peas','Alliums stunt pea growth'],
+ ['potato','tomato','They share diseases like blight'],['potato','squash','Squash’s heavy watering can rot potatoes'],['potato','zucchini','Zucchini’s heavy watering can rot potatoes'],
+ ['potato','cucumber','Cucumbers raise the risk of potato blight'],['potato','eggplant','They share pests like the Colorado potato beetle'],
+ ['dill','carrot','They’re related and can cross-pollinate'],['dill','tomato','Mature dill can stunt tomatoes'],
+ ['parsley','lettuce','Parsley can make lettuce bolt'],
+ ['sunflower','potato','Sunflowers can stunt potatoes'],
+ ['cantaloupe','potato','Melons’ heavy watering can rot potatoes'],['watermelon','potato','Melons’ heavy watering can rot potatoes'],
+ ['cantaloupe','cucumber','They share pests and diseases']];
+const key=(a,b)=>a<b?a+'|'+b:b+'|'+a,rel={},why={};
+GOOD.forEach(([a,b])=>rel[key(a,b)]='good');BAD.forEach(([a,b,w])=>{rel[key(a,b)]='bad';why[key(a,b)]=w});
+const R=(a,b)=>a&&b&&a!==b?rel[key(a,b)]||null:null;
+const ORDER=Object.keys(P).sort((a,b)=>P[a].n.localeCompare(P[b].n));
+const goodWith=k=>ORDER.filter(o=>R(k,o)==='good'),badWith=k=>ORDER.filter(o=>R(k,o)==='bad');
+
+const ROWS=8,COLS=4,N=32;
+// sample laid out landscape (4 rows x 8), transposed to portrait
+const S4=['tomato','basil','tomato','marigold','cucumber','cucumber','peas','peas','carrot','onion','basil','carrot','marigold','beans','corn','corn','lettuce','lettuce','carrot','onion','strawberry','beans','squash','corn','garlic','lettuce','onion','strawberry','strawberry','marigold','squash','beans'];
+const SAMPLE=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++)SAMPLE.push(S4[c*8+r]);
+
+let bed=new Array(N).fill(null),tool='tomato',hist=[];
+try{const s=JSON.parse(localStorage.getItem('gina-garden-app')||'null');if(s&&Array.isArray(s.bed)&&s.bed.length===N){bed=s.bed.map(x=>P[x]?x:null);if(P[s.tool]||s.tool==='erase')tool=s.tool}}catch(e){}
+const save=()=>{try{localStorage.setItem('gina-garden-app',JSON.stringify({bed,tool}))}catch(e){}};
+const $=s=>document.querySelector(s);
+const nb=i=>{const r=Math.floor(i/COLS),c=i%COLS,o=[];for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;const rr=r+dr,cc=c+dc;if(rr>=0&&rr<ROWS&&cc>=0&&cc<COLS)o.push(rr*COLS+cc)}return o};
+// Haptics: Android uses the Vibration API; iOS Safari 18+ gives a system tap when a hidden switch is toggled.
+const hapEl=document.createElement('label');hapEl.setAttribute('aria-hidden','true');hapEl.style.cssText='position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
+hapEl.innerHTML='<input type="checkbox" switch tabindex="-1">';document.body.appendChild(hapEl);
+const canVibrate=typeof navigator.vibrate==='function';
+const tick=()=>{try{if(canVibrate)navigator.vibrate(8);else hapEl.click()}catch(e){}};
+const warn=()=>{try{if(canVibrate)navigator.vibrate([25,60,35]);else{hapEl.click();setTimeout(()=>hapEl.click(),110)}}catch(e){}};
+const buzz=tick;
+
+function analyze(b){
+ const bad={},status=new Array(N).fill(null);let good=0,nbad=0;
+ for(let i=0;i<N;i++){if(!b[i])continue;for(const j of nb(i)){if(j<=i||!b[j])continue;const r=R(b[i],b[j]);
+  if(r==='good'){good++;if(status[i]!=='bad')status[i]='good';if(status[j]!=='bad')status[j]='good'}
+  else if(r==='bad'){nbad++;status[i]=status[j]='bad';const k=key(b[i],b[j]);(bad[k]=bad[k]||{a:b[i],b:b[j],cells:new Set(),n:0});bad[k].n++;bad[k].cells.add(i);bad[k].cells.add(j)}}}
+ let sis=false;for(let i=0;i<N&&!sis;i++){if(!b[i])continue;const s=new Set([b[i],...nb(i).map(j=>b[j])]);sis=s.has('corn')&&s.has('beans')&&s.has('squash')}
+ return {bad,status,good,nbad,sis};
+}
+
+// ----- build UI -----
+$('#sisIco').innerHTML=['corn','beans','squash'].map(k=>P[k].e).join('');
+const bedEl=$('#bed'),cells=[];
+for(let i=0;i<N;i++){const b=document.createElement('button');b.className='cell';b.dataset.i=i;b.setAttribute('role','gridcell');bedEl.appendChild(b);cells.push(b)}
+const tiles=$('#tiles');
+const er=document.createElement('button');er.className='tile erase';er.dataset.k='erase';er.innerHTML='<div class="sq">⌫</div><span class="lb">Remove</span>';tiles.appendChild(er);
+ORDER.forEach(k=>{const t=document.createElement('button');t.className='tile';t.dataset.k=k;t.innerHTML=`<div class="sq">${P[k].e}</div><span class="lb">${P[k].n}</span>`;tiles.appendChild(t)});
+const CATOF={};CATS.forEach(([c,ks])=>ks.forEach(k=>CATOF[k]=c));
+let dcat='All',dq='';
+const fchips=$('#fchips');fchips.innerHTML=['All',...CATS.map(c=>c[0])].map(c=>`<button class="fchip" data-c="${c}">${c==='Vegetables'?'Veggies':c}</button>`).join('');
+const nomatch=document.createElement('span');nomatch.className='nomatch';nomatch.textContent='No plants match';nomatch.hidden=true;tiles.appendChild(nomatch);
+function filterTiles(){fchips.querySelectorAll('.fchip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===dcat));let n=0;
+ tiles.querySelectorAll('.tile').forEach(t=>{const k=t.dataset.k;if(k==='erase'){t.hidden=false;return}
+  const ok=dq?P[k].n.toLowerCase().includes(dq):(dcat==='All'||CATOF[k]===dcat);t.hidden=!ok;if(ok)n++});
+ nomatch.hidden=n>0;tiles.scrollLeft=0}
+const fade=()=>{const max=fchips.scrollWidth-fchips.clientWidth;fchips.style.setProperty('--fl',fchips.scrollLeft>1?'22px':'0px');fchips.style.setProperty('--fr',fchips.scrollLeft<max-1?'22px':'0px')};
+fchips.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);setTimeout(fade,0);
+fchips.addEventListener('click',e=>{const b=e.target.closest('.fchip');if(!b)return;dcat=b.dataset.c;buzz();filterTiles()});
+const drawerEl=document.querySelector('.drawer');
+$('#dsBtn').onclick=()=>{drawerEl.classList.add('searching');$('#dsIn').value='';dq='';filterTiles();$('#dsIn').focus()};
+$('#dsX').onclick=()=>{drawerEl.classList.remove('searching');dq='';filterTiles();render()};
+$('#dsIn').addEventListener('input',e=>{dq=e.target.value.trim().toLowerCase();filterTiles()});
+tiles.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;tool=t.dataset.k;buzz();save();render()});
+
+// painting
+let painting=false,mode='place',lastI=-1,before=null;
+const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);const c=el&&el.closest&&el.closest('.cell');return c&&bedEl.contains(c)?+c.dataset.i:-1};
+function paint(i){
+ if(i===lastI)return;lastI=i;const next=mode==='erase'?null:tool;if(bed[i]===next)return;
+ bed[i]=next;render();
+ if(next&&nb(i).some(j=>R(next,bed[j])==='bad'))warn();else buzz();
+ if(next){const c=cells[i];c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+}
+function startStroke(i){before=bed.slice();mode=tool==='erase'||bed[i]===tool?'erase':'place';lastI=-1;painting=true;paint(i)}
+function endStroke(){
+ if(!painting)return;painting=false;
+ if(before&&before.some((v,i)=>v!==bed[i])){
+  hist.push(before);if(hist.length>50)hist.shift();save();
+  const was=analyze(before).bad,now=analyze(bed).bad,newk=Object.keys(now).filter(k=>!was[k]||now[k].n>was[k].n);
+  if(newk.length){const o=now[newk[0]];toast(`${P[o.a].e} ${P[o.a].n} and ${P[o.b].e} ${P[o.b].n} don’t get along`)}
+ }
+ before=null;render();
+}
+bedEl.addEventListener('pointerdown',e=>{const i=cellAt(e.clientX,e.clientY);if(i<0)return;e.preventDefault();startStroke(i)});
+addEventListener('pointermove',e=>{if(painting){const i=cellAt(e.clientX,e.clientY);if(i>=0)paint(i)}});
+addEventListener('pointerup',endStroke);addEventListener('pointercancel',endStroke);
+bedEl.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target.closest('.cell');if(!c)return;e.preventDefault();startStroke(+c.dataset.i);endStroke()});
+
+// undo
+function undo(){if(!hist.length)return;bed=hist.pop();save();hideToast();render();buzz()}
+$('#undo').onclick=undo;$('#toastUndo').onclick=undo;
+
+// toast
+let tt;function toast(m){$('#toastMsg').innerHTML=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,4000)}
+function hideToast(){$('#toast').classList.remove('on')}
+
+// tabs
+const SUBS={'v-bed':'4 × 8 ft raised bed','v-ins':'How your bed is doing','v-lib':Object.keys(P).length+' plants'};
+function show(v){$('#undo').classList.toggle('off',v!=='v-bed');$('#sub').textContent=SUBS[v];document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));hideToast()}
+document.querySelector('.tabbar').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){show(t.dataset.v);buzz()}});
+
+// sheet
+const sheet=$('#sheet'),scrim=$('#scrim');
+function openSheet(html){sheet.innerHTML='<div class="grabzone" aria-hidden="true"><div class="grab"></div></div>'+html;sheet.scrollTop=0;sheet.style.transform='';scrim.style.opacity='';sheet.classList.add('on');scrim.classList.add('on');
+ requestAnimationFrame(()=>{sheet.style.touchAction=sheet.scrollHeight>sheet.clientHeight+1?'':'none'})}
+function closeSheet(){sheet.style.transition='';sheet.style.transform='';scrim.style.transition='';scrim.style.opacity='';sheet.classList.remove('on');scrim.classList.remove('on')}
+// swipe down to dismiss
+let sd=null;
+sheet.addEventListener('pointerdown',e=>{
+ const onGrab=!!e.target.closest('.grabzone'),scrollable=sheet.scrollHeight>sheet.clientHeight+1;
+ if(!onGrab&&(scrollable&&sheet.scrollTop>0))return;
+ if(!onGrab&&scrollable)return;
+ sd={y:e.clientY,t:performance.now(),dy:0,moved:false,id:e.pointerId};
+});
+addEventListener('pointermove',e=>{if(!sd||e.pointerId!==sd.id)return;sd.dy=Math.max(0,e.clientY-sd.y);
+ if(sd.dy>4&&!sd.moved){sd.moved=true;sheet.style.transition='none';scrim.style.transition='none'}
+ if(sd.moved){sheet.style.transform=`translateY(${sd.dy}px)`;scrim.style.opacity=String(Math.max(0,1-sd.dy/sheet.offsetHeight))}});
+const endDrag=e=>{if(!sd)return;const d=sd;sd=null;if(!d.moved)return;
+ const v=d.dy/Math.max(1,performance.now()-d.t);
+ sheet.style.transition='';scrim.style.transition='';
+ if(d.dy>sheet.offsetHeight*0.25||v>0.6)closeSheet();else{sheet.style.transform='';scrim.style.opacity=''}
+ const kill=ev=>{ev.stopPropagation();ev.preventDefault()};sheet.addEventListener('click',kill,true);setTimeout(()=>sheet.removeEventListener('click',kill,true),350)};
+addEventListener('pointerup',endDrag);addEventListener('pointercancel',endDrag);
+scrim.onclick=closeSheet;
+$('#menu').onclick=()=>openSheet(`<h3>Options</h3>
+ <button class="act" data-a="sample"><span>🌱</span><div>Fill with a sample bed<small>A balanced layout to explore</small></div></button>
+ <button class="act danger" data-a="clear"><span>🧹</span><div>Clear the bed<small>You can undo this</small></div></button>
+ <button class="act" data-a="install"><span>📲</span><div>Add to your home screen<small>Use it like an app, even offline</small></div></button>
+ <p class="note">A personal project by Gina Ionin. Companion planting is part science, part garden lore. <a href="/">ginaionin.com</a></p>`);
+function commit(nextBed){hist.push(bed.slice());bed=nextBed;save();render()}
+$('#sheet').addEventListener('click',e=>{const a=e.target.closest('.act');if(!a)return;const k=a.dataset.a;
+ if(k==='sample'){commit(SAMPLE.slice());closeSheet();show('v-bed');cells.forEach((c,i)=>setTimeout(()=>{c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')},i*16))}
+ if(k==='clear'){commit(new Array(N).fill(null));closeSheet()}
+ if(k==='install'){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
+  if(window.top!==window){openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">This preview is shown inside another page, so installing from here would add that page instead.</p><p class="note">Open <b>ginaionin.com/garden</b> directly in your browser, then add it to your home screen from there.</p>`);return}
+  if(window.__bip){window.__bip.prompt();window.__bip=null;closeSheet()}
+  else openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">${ios?'In Safari, tap the <b>Share</b> button, then <b>Add to Home Screen</b>.':'Open your browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.'}</p><p class="note">Once it’s installed, The Garden Patch opens full-screen and works offline.</p>`)}
+});
+$('#sel').onclick=()=>{if(tool!=='erase')openSheet(detail(tool,false))};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.__bip=e});
+
+function detail(k,cta){const p=P[k],g=goodWith(k),b=badWith(k);
+ return `<h3>${p.e} ${p.n}</h3><p class="note" style="font-size:15px;color:var(--ink);margin-top:0">${p.d}</p><p class="note">${p.q} per square foot</p>
+ <div class="lbl">Good companions</div><div class="tags">${g.length?g.map(x=>`<span class="tag">${P[x].e} ${P[x].n}</span>`).join(''):'<span class="tag n">None in particular</span>'}</div>
+ <div class="lbl">Keep apart from</div><div class="tags">${b.length?b.map(x=>`<span class="tag b">${P[x].e} ${P[x].n}</span>`).join(''):'<span class="tag n">Gets along with everyone</span>'}</div>`+(cta?`<button class="cta" data-plant="${k}">Plant ${p.n.toLowerCase()}</button>`:'')}
+
+// library
+function lib(){const q=$('#q').value.trim().toLowerCase();
+ const row=k=>{const p=P[k],g=goodWith(k).length,b=badWith(k).length;
+  return `<div class="plant" data-k="${k}"><button aria-expanded="false"><span class="em">${p.e}</span><span class="nm"><b>${p.n}</b><span>${p.q} per sq ft · ${g} friends${b?` · ${b} to avoid`:''}</span></span><span class="chev">›</span></button><div class="body">${detail(k,true).replace(/<h3>.*?<\/h3>/,'').replace(/<p class="note">\d+ per square foot<\/p>/,'')}</div></div>`};
+ $('#lib').innerHTML=CATS.map(([name,ks])=>{const m=ks.filter(k=>P[k].n.toLowerCase().includes(q)).sort((a,b)=>P[a].n.localeCompare(P[b].n));
+  return m.length?`<div class="h2 cat">${name}<span>${m.length}</span></div>`+m.map(row).join(''):''}).join('')||'<p class="none">No plants match.</p>'}
+$('#q').addEventListener('input',lib);
+$('#lib').addEventListener('click',e=>{const c=e.target.closest('.cta');if(c){tool=c.dataset.plant;save();render();show('v-bed');return}
+ const h=e.target.closest('.plant>button');if(h){const p=h.parentElement;p.classList.toggle('open');h.setAttribute('aria-expanded',p.classList.contains('open'))}});
+lib();
+filterTiles();
+[tiles,$('#strip')].forEach(el=>el.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){el.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false}));
+
+// insights: jump to conflict
+$('#issues').addEventListener('click',e=>{const b=e.target.closest('.issue');if(!b)return;show('v-bed');setTimeout(()=>b.dataset.cells.split(',').forEach(i=>{const c=cells[+i];c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')}),250)});
+
+function render(){
+ const A=analyze(bed),planted=bed.filter(Boolean);
+ tiles.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.k===tool));
+ cells.forEach((c,i)=>{const k=bed[i];c.classList.toggle('good',A.status[i]==='good');c.classList.toggle('bad',A.status[i]==='bad');
+  let h='';if(k)h=`<span class="e">${P[k].e}</span><span class="q">×${P[k].q}</span>`;
+  else if(tool!=='erase'){let g=0,b=0;nb(i).forEach(j=>{const r=R(tool,bed[j]);if(r==='good')g++;if(r==='bad')b++});h=b?'<span class="hint b"></span>':g?'<span class="hint g"></span>':''}
+  if(c.innerHTML!==h)c.innerHTML=h;
+  c.setAttribute('aria-label',`Row ${Math.floor(i/COLS)+1}, column ${i%COLS+1}: ${k?P[k].n:'empty'}${A.status[i]==='bad'?', bad neighbor':''}`)});
+ // selected
+ if(tool==='erase')$('#sel').innerHTML='<span class="big">⌫</span><span class="meta"><b>Remove</b><span>Tap or drag across squares to clear them</span></span>';
+ else{const p=P[tool],g=goodWith(tool),b=badWith(tool);
+  $('#sel').innerHTML=`<span class="big">${p.e}</span><span class="meta"><b>${p.n} <span style="display:inline;font-weight:400;color:var(--mute)">· ${p.q}/sq ft</span></b><span>${g.length?'Loves '+g.slice(0,3).map(x=>P[x].n.toLowerCase()).join(', '):'Neutral'}${b.length?' · Avoid '+b.map(x=>P[x].n.toLowerCase()).join(', '):''}</span></span><span class="more">Details</span>`}
+ // strip
+ const plants=planted.reduce((s,k)=>s+P[k].q,0);
+ $('#strip').innerHTML=`<span class="pill">${planted.length}/32 squares</span><span class="pill">${plants} plants</span>`+
+  (A.nbad?`<button class="pill bad" id="toIns">${A.nbad} conflict${A.nbad>1?'s':''} ›</button>`:planted.length?'<span class="pill good">No conflicts</span>':'');
+ const ti=$('#toIns');if(ti)ti.onclick=()=>show('v-ins');
+ // badge
+ const dot=$('#badDot');const was=dot.textContent;dot.textContent=A.nbad||'';dot.classList.toggle('on',!!A.nbad);if(A.nbad&&String(A.nbad)!==was){dot.classList.remove('on');void dot.offsetWidth;dot.classList.add('on')}
+ // insights
+ const tot=A.good+A.nbad,score=tot?Math.round(A.good/tot*100):null;
+ $('#hScore').textContent=score===null?'–':score+'%';
+ $('#ring').style.strokeDashoffset=251.3*(1-(score||0)/100);
+ $('#ring').style.stroke=score!==null&&score<70?'var(--bad)':'var(--good)';
+ $('#hText').textContent=score===null?'Plant a few squares to see how well your bed gets along.':score>=95?'Your bed is in great harmony.':score>=80?'Mostly happy neighbors, with a few to sort out.':'Several plants are fighting. Check the conflicts below.';
+ $('#sSq').textContent=planted.length;$('#sPl').textContent=plants;$('#sGood').textContent=A.good;$('#sBad').textContent=A.nbad;
+ $('#sisters').classList.toggle('on',A.sis);
+ const iss=Object.entries(A.bad);
+ $('#issues').innerHTML=iss.length?iss.map(([k,o])=>`<button class="issue" data-cells="${[...o.cells].join(',')}"><div>${P[o.a].e} ${P[o.a].n} next to ${P[o.b].e} ${P[o.b].n}${o.n>1?` <span style="color:var(--mute)">×${o.n}</span>`:''}<small>${why[k]}</small></div><span class="go">Show</span></button>`).join(''):`<p class="none">${planted.length?'No conflicts. Everyone gets along.':'Nothing planted yet.'}</p>`;
+ $('#undo').disabled=!hist.length;
+ // keep toast above drawer
+ const app=$('#app'),dr=document.querySelector('.drawer');if(dr)app.style.setProperty('--toast-bottom',(app.getBoundingClientRect().bottom-dr.getBoundingClientRect().top+10)+'px');
+}
+render();
+let seen=true;try{seen=!!localStorage.getItem('gina-garden-app-seen');localStorage.setItem('gina-garden-app-seen','1')}catch(e){seen=false}
+if(!bed.some(Boolean)&&!seen){bed=SAMPLE.slice();save();render()}
+addEventListener('resize',render);
+
+// offline support when served from a real site
+if('serviceWorker' in navigator&&location.protocol==='https:'&&window.top===window){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+})();
+</script>
+</body>
+</html>
