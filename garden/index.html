@@ -80,6 +80,14 @@ button{cursor:pointer}
 .strip{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .pill{flex:none;height:28px;padding:0 11px;border-radius:999px;background:var(--surface);border:0;font-size:12.5px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 0 var(--line);font-variant-numeric:tabular-nums}
+.pinfo{cursor:pointer}
+.pinfo svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;opacity:.6;margin-left:1px}
+.pinfo[aria-expanded="true"]{background:var(--ink);color:var(--surface)}
+.pinfo[aria-expanded="true"] svg{opacity:1}
+.tip{position:absolute;z-index:17;left:16px;max-width:min(300px,calc(100% - 32px));background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45;box-shadow:0 12px 30px -10px rgb(0 0 0/.35);opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .2s,transform .25s var(--ease)}
+.tip b{display:block;font-weight:600;margin-bottom:3px}
+.tip::before{content:"";position:absolute;top:-6px;left:var(--ax,40px);width:12px;height:12px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.tip.on{opacity:1;transform:none;pointer-events:auto}
 .pill.bad{background:var(--badbg);color:var(--bad)}
 .pill.good{background:var(--goodbg);color:var(--good)}
 
@@ -153,6 +161,7 @@ button{cursor:pointer}
 .ring .fg{stroke:var(--good);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
 .score b{font:400 34px/1 "Newsreader",Georgia,serif}
 .score p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+
 .hnote{margin:8px 6px 0;color:var(--mute);font-size:12.5px;line-height:1.45}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .stat b{display:block;font:400 28px/1 "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
@@ -220,7 +229,8 @@ button{cursor:pointer}
     <ul>
       <li><b>1</b><span>Pick a plant from the drawer, then tap or drag across the bed.</span></li>
       <li><b>2</b><span>Red squares mean bad neighbors. Green dots show where a plant would thrive.</span></li>
-      <li><b>3</b><span>On your phone, tap Share → Add to Home Screen to install it as an app. It works offline.</span></li>
+      <li><b>3</b><span>It uses square-foot gardening: each 1 × 1 ft square holds a set number of plants, shown in its corner.</span></li>
+      <li><b>4</b><span>On your phone, tap Share → Add to Home Screen to install it as an app. It works offline.</span></li>
     </ul>
     <a class="back" href="/">← Back to ginaionin.com</a>
   </section>
@@ -282,6 +292,7 @@ button{cursor:pointer}
       <button class="tab" role="tab" aria-selected="false" data-v="v-lib"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>Plants</button>
     </nav>
 
+    <div class="tip" id="tip" role="tooltip"><b>Square-foot gardening</b>The bed is split into 32 squares, each 1&nbsp;×&nbsp;1&nbsp;ft. Every plant has a set number per square based on how much room it needs, shown in each square’s corner: one tomato fills a square, while sixteen carrots fit in the same space.</div>
     <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
     <div class="scrim" id="scrim"></div>
     <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
@@ -446,9 +457,17 @@ $('#undo').onclick=undo;$('#toastUndo').onclick=undo;
 let tt;function toast(m){$('#toastMsg').innerHTML=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(hideToast,4000)}
 function hideToast(){$('#toast').classList.remove('on')}
 
+// spacing tooltip
+let tipOpen=false;
+function placeTip(){const b=$('#sqInfo'),t=$('#tip'),app=$('#app');if(!b)return;const r=b.getBoundingClientRect(),ar=app.getBoundingClientRect();
+ t.style.top=(r.bottom-ar.top+10)+'px';t.style.left=Math.max(16,r.left-ar.left)+'px';t.style.setProperty('--ax',Math.max(14,r.left-ar.left+r.width/2-Math.max(16,r.left-ar.left)-6)+'px')}
+function setTip(v){tipOpen=v;$('#tip').classList.toggle('on',v);const b=$('#sqInfo');if(b)b.setAttribute('aria-expanded',v);if(v)placeTip()}
+$('#strip').addEventListener('click',e=>{if(e.target.closest('#sqInfo')){setTip(!tipOpen);buzz()}});
+addEventListener('pointerdown',e=>{if(!tipOpen||e.target.closest('#sqInfo'))return;setTip(false);if(e.target.closest('#bed')||e.target.closest('#tip')){e.stopPropagation();e.preventDefault()}},true);
+$('#strip').addEventListener('scroll',()=>tipOpen&&setTip(false),{passive:true});
 // tabs
 const SUBS={'v-bed':'4 × 8 ft raised bed','v-ins':'How your bed is doing','v-lib':Object.keys(P).length+' plants'};
-function show(v){$('#undo').classList.toggle('off',v!=='v-bed');$('#sub').textContent=SUBS[v];document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));hideToast()}
+function show(v){setTip(false);$('#undo').classList.toggle('off',v!=='v-bed');$('#sub').textContent=SUBS[v];document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));hideToast()}
 document.querySelector('.tabbar').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){show(t.dataset.v);buzz()}});
 
 // sheet
@@ -526,7 +545,7 @@ function render(){
   $('#sel').innerHTML=`<span class="big">${p.e}</span><span class="meta"><b>${p.n} <span style="display:inline;font-weight:400;color:var(--mute)">· ${p.q}/sq ft</span></b><span>${g.length?'Loves '+g.slice(0,3).map(x=>P[x].n.toLowerCase()).join(', '):'Neutral'}${b.length?' · Avoid '+b.map(x=>P[x].n.toLowerCase()).join(', '):''}</span></span><span class="more">Details</span>`}
  // strip
  const plants=planted.reduce((s,k)=>s+P[k].q,0);
- $('#strip').innerHTML=`<span class="pill">${planted.length}/32 squares</span><span class="pill">${plants} plants</span>`+
+ $('#strip').innerHTML=`<button class="pill pinfo" id="sqInfo" aria-expanded="${tipOpen}" aria-controls="tip">${planted.length}/32 squares<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"/></svg></button><span class="pill">${plants} plants</span>`+
   (A.nbad?`<button class="pill bad" id="toIns">${A.nbad} conflict${A.nbad>1?'s':''} ›</button>`:planted.length?'<span class="pill good">No conflicts</span>':'');
  const ti=$('#toIns');if(ti)ti.onclick=()=>show('v-ins');
  // badge
