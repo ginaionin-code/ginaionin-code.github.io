@@ -55,7 +55,7 @@ button{cursor:pointer}
  .phone{width:auto;height:100%;border-radius:0;padding:0;background:none;box-shadow:none}
  .phone .screen{border-radius:0}
  .phone .notch{display:none}
- .phone #app{--safe-top:env(safe-area-inset-top,0px);--safe-bot:env(safe-area-inset-bottom,0px)}
+ .phone #app{--safe-top:calc(env(safe-area-inset-top,0px) + 14px);--safe-bot:env(safe-area-inset-bottom,0px)}
 }
 @media (display-mode:standalone){.intro{display:none}}
 
