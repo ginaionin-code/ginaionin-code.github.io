@@ -88,6 +88,8 @@ button{cursor:pointer}
 .tip b{display:block;font-weight:600;margin-bottom:3px}
 .tip::before{content:"";position:absolute;top:-6px;left:var(--ax,40px);width:12px;height:12px;background:inherit;border-radius:2px;transform:rotate(45deg)}
 .tip.on{opacity:1;transform:none;pointer-events:auto}
+.tip.tr{left:auto;max-width:min(250px,calc(100% - 32px))}
+.tip.tr::before{left:auto;right:var(--axr,14px)}
 .pill.bad{background:var(--badbg);color:var(--bad)}
 .pill.good{background:var(--goodbg);color:var(--good)}
 
@@ -292,6 +294,7 @@ button{cursor:pointer}
       <button class="tab" role="tab" aria-selected="false" data-v="v-lib"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/></svg>Plants</button>
     </nav>
 
+    <div class="tip tr" id="menuTip" role="status"><b>New here?</b>Tap <b style="display:inline;margin:0">⋯</b> to fill the bed with a sample layout, or pick a plant below and start planting.</div>
     <div class="tip" id="tip" role="tooltip"><b>Square-foot gardening</b>The bed is split into 32 squares, each 1&nbsp;×&nbsp;1&nbsp;ft. Every plant has a set number per square based on how much room it needs, shown in each square’s corner: one tomato fills a square, while sixteen carrots fit in the same space.</div>
     <div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
     <div class="scrim" id="scrim"></div>
@@ -565,8 +568,14 @@ function render(){
  const app=$('#app'),dr=document.querySelector('.drawer');if(dr)app.style.setProperty('--toast-bottom',(app.getBoundingClientRect().bottom-dr.getBoundingClientRect().top+10)+'px');
 }
 render();
-let seen=true;try{seen=!!localStorage.getItem('gina-garden-app-seen');localStorage.setItem('gina-garden-app-seen','1')}catch(e){seen=false}
-if(!bed.some(Boolean)&&!seen){bed=SAMPLE.slice();save();render()}
+// first-run hint pointing at Options while the bed is empty
+const mTip=$('#menuTip');
+function placeMenuTip(){const m=$('#menu'),app=$('#app'),r=m.getBoundingClientRect(),ar=app.getBoundingClientRect();
+ mTip.style.top=(r.bottom-ar.top+10)+'px';mTip.style.right=(ar.right-r.right)+'px';mTip.style.setProperty('--axr',(r.width/2-6)+'px')}
+function hideMenuTip(){mTip.classList.remove('on')}
+function showMenuTip(delay){setTimeout(()=>{if(bed.some(Boolean))return;placeMenuTip();mTip.classList.add('on')},delay)}
+if(!bed.some(Boolean))showMenuTip(600);
+addEventListener('pointerdown',e=>{if(mTip.classList.contains('on'))hideMenuTip()},true);
 addEventListener('resize',render);
 
 // offline support when served from a real site
