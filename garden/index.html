@@ -14,6 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script>window.goatcounter={no_onload:true}</script>
+<script data-goatcounter="https://ginaionin.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="window.gcGardenReady&&gcGardenReady()"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
 <style>
@@ -305,6 +307,15 @@ button{cursor:pointer}
 
 <script>
 (function(){
+// Analytics: GoatCounter, only on ginaionin.com (not in previews or when embedded)
+const GC=(()=>{const on=/(^|\.)ginaionin\.com$/.test(location.hostname)&&window.top===window;let ready=false;const q=[],once=new Set();
+ const send=o=>{if(!on)return;if(!ready){q.push(o);return}try{window.goatcounter.count(o)}catch(e){}};
+ window.gcGardenReady=()=>{if(!on||ready||!window.goatcounter||!window.goatcounter.count)return;ready=true;q.splice(0).forEach(send)};
+ if(window.goatcounter&&window.goatcounter.count)setTimeout(window.gcGardenReady,0);
+ return{page:()=>send({path:'/garden/',title:'The Garden Patch'}),event:(name,title,onlyOnce)=>{if(onlyOnce){if(once.has(name))return;once.add(name)}send({path:name,title,event:true})}}})();
+GC.page();
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)GC.event('garden-home-screen-open','Opened from home screen');
+addEventListener('appinstalled',()=>GC.event('garden-installed','Installed to home screen'));
 const P={
  tomato:{n:'Tomato',e:'',q:1,d:'Loves sun and a sturdy cage. One per square.'},
  pepper:{n:'Pepper',e:'',q:1,d:'Warm-season and compact. One per square.'},
@@ -442,6 +453,7 @@ function endStroke(){
  if(!painting)return;painting=false;
  if(before&&before.some((v,i)=>v!==bed[i])){
   hist.push(before);if(hist.length>50)hist.shift();save();
+  if(bed.filter(Boolean).length>before.filter(Boolean).length)GC.event('garden-first-plant','Planted a square',true);
   const was=analyze(before).bad,now=analyze(bed).bad,newk=Object.keys(now).filter(k=>!was[k]||now[k].n>was[k].n);
   if(newk.length){const o=now[newk[0]];toast(`${P[o.a].e} ${P[o.a].n} and ${P[o.b].e} ${P[o.b].n} don’t get along`)}
  }
@@ -470,7 +482,7 @@ addEventListener('pointerdown',e=>{if(!tipOpen||e.target.closest('#sqInfo'))retu
 $('#strip').addEventListener('scroll',()=>tipOpen&&setTip(false),{passive:true});
 // tabs
 const SUBS={'v-bed':'4 × 8 ft raised bed','v-ins':'How your bed is doing','v-lib':Object.keys(P).length+' plants'};
-function show(v){setTip(false);$('#undo').classList.toggle('off',v!=='v-bed');$('#sub').textContent=SUBS[v];document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));hideToast()}
+function show(v){if(v==='v-ins')GC.event('garden-insights','Opened Insights',true);if(v==='v-lib')GC.event('garden-plants-tab','Opened Plants tab',true);setTip(false);$('#undo').classList.toggle('off',v!=='v-bed');$('#sub').textContent=SUBS[v];document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));hideToast()}
 document.querySelector('.tabbar').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t){show(t.dataset.v);buzz()}});
 
 // sheet
@@ -503,7 +515,7 @@ $('#menu').onclick=()=>openSheet(`<h3>Options</h3>
  <p class="note">A personal project by Gina Ionin. Companion planting is part science, part garden lore. <a href="/">ginaionin.com</a></p>`);
 function commit(nextBed){hist.push(bed.slice());bed=nextBed;save();render()}
 $('#sheet').addEventListener('click',e=>{const a=e.target.closest('.act');if(!a)return;const k=a.dataset.a;
- if(k==='sample'){commit(SAMPLE.slice());closeSheet();show('v-bed');cells.forEach((c,i)=>setTimeout(()=>{c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')},i*16))}
+ if(k==='sample'){GC.event('garden-sample','Loaded sample bed');commit(SAMPLE.slice());closeSheet();show('v-bed');cells.forEach((c,i)=>setTimeout(()=>{c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')},i*16))}
  if(k==='clear'){commit(new Array(N).fill(null));closeSheet()}
  if(k==='install'){const ios=/iPad|iPhone|iPod/.test(navigator.userAgent);
   if(window.top!==window){openSheet(`<h3>Add to home screen</h3><p class="note" style="font-size:15px;color:var(--ink)">This preview is shown inside another page, so installing from here would add that page instead.</p><p class="note">Open <b>ginaionin.com/garden</b> directly in your browser, then add it to your home screen from there.</p>`);return}
