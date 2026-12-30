@@ -128,7 +128,7 @@ button{cursor:pointer}
 .drawer.searching .dsearch,.drawer.searching .dcancel{display:block}
 .tile[hidden]{display:none}
 .cell{min-width:0;min-height:0;overflow:hidden}
-.cell .e{height:58%;width:auto;aspect-ratio:1;display:grid;place-items:center;transform:translate(-7%,-7%)}
+.cell .e{height:58%;width:auto;aspect-ratio:1;display:grid;place-items:center;translate:-7% -7%}
 .cell .ico{width:100%;height:100%;margin:0}
 .tile .ico{width:1.35em;height:1.35em;vertical-align:middle;margin:0}
 .tiles .nomatch{flex:none;font-size:13px;color:var(--mute);padding:18px 4px}
@@ -552,7 +552,7 @@ function render(){
  cells.forEach((c,i)=>{const k=bed[i];c.classList.toggle('good',A.status[i]==='good');c.classList.toggle('bad',A.status[i]==='bad');
   let h='';if(k)h=`<span class="e">${P[k].e}</span><span class="q">×${P[k].q}</span>`;
   else if(tool!=='erase'){let g=0,b=0;nb(i).forEach(j=>{const r=R(tool,bed[j]);if(r==='good')g++;if(r==='bad')b++});h=b?'<span class="hint b"></span>':g?'<span class="hint g"></span>':''}
-  if(c.innerHTML!==h)c.innerHTML=h;
+  if(c._h!==h){c._h=h;c.innerHTML=h}
   c.setAttribute('aria-label',`Row ${Math.floor(i/COLS)+1}, column ${i%COLS+1}: ${k?P[k].n:'empty'}${A.status[i]==='bad'?', bad neighbor':''}`)});
  // selected
  if(tool==='erase')$('#sel').innerHTML='<span class="big">⌫</span><span class="meta"><b>Remove</b><span>Tap or drag across squares to clear them</span></span>';
